@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_action_copy">Copy</string>
+    <string name="ds_action_share">Share</string>
+    <string name="ds_action_delete">Delete</string>
+    <string name="ds_action_send">Send</string>
+    <string name="ds_action_confirm">Confirm</string>
+    <string name="ds_action_cancel">Cancel</string>
+    <string name="ds_action_back">Back</string>
+    <string name="ds_action_retry">Try again</string>
+    <string name="ds_message_you">You said</string>
+    <string name="ds_message_assistant">Dochai said</string>
+    <string name="ds_message_notice">Notice</string>
+    <string name="ds_loading">Loading</string>
+    <string name="ds_composer_hint">Type a command</string>
+</resources>

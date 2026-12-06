@@ -14,3 +14,16 @@ object DochaiBuild {
     const val MIN_SDK = 26
     const val TARGET_SDK = 37
 }
+
+/** Keeps every kotlinx.coroutines artifact on the catalog version, whatever a transitive dependency asks for. */
+internal fun Project.alignCoroutines() {
+    val version = libs.findVersion("coroutines").get().requiredVersion
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.jetbrains.kotlinx" && requested.name.startsWith("kotlinx-coroutines")) {
+                useVersion(version)
+                because("single coroutines version across the build")
+            }
+        }
+    }
+}

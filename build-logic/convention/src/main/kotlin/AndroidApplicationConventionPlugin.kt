@@ -9,6 +9,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("com.android.application")
         pluginManager.apply("dochai.guards")
+        alignCoroutines()
         extensions.configure<ApplicationExtension> {
             compileSdk = DochaiBuild.COMPILE_SDK
             defaultConfig {

@@ -9,6 +9,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("com.android.library")
         pluginManager.apply("dochai.guards")
+        alignCoroutines()
         extensions.configure<LibraryExtension> {
             compileSdk = DochaiBuild.COMPILE_SDK
             defaultConfig {

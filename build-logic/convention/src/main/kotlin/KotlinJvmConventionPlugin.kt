@@ -11,6 +11,7 @@ class KotlinJvmConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply(libs.plugin("kotlin-jvm"))
         pluginManager.apply("dochai.guards")
+        alignCoroutines()
         extensions.configure<JavaPluginExtension> {
             toolchain.languageVersion.set(JavaLanguageVersion.of(21))
             sourceCompatibility = org.gradle.api.JavaVersion.VERSION_17
