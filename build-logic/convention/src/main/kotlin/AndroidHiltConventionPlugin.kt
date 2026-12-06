@@ -4,6 +4,7 @@ import org.gradle.kotlin.dsl.dependencies
 
 class AndroidHiltConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
+        alignKotlinMetadata()
         pluginManager.apply(libs.plugin("ksp"))
         pluginManager.apply(libs.plugin("hilt"))
         dependencies {

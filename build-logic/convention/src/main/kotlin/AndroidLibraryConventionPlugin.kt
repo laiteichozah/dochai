@@ -11,7 +11,9 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
         pluginManager.apply("dochai.guards")
         alignCoroutines()
         extensions.configure<LibraryExtension> {
-            compileSdk = DochaiBuild.COMPILE_SDK
+            compileSdk {
+                version = release(DochaiBuild.COMPILE_SDK) { minorApiLevel = DochaiBuild.COMPILE_SDK_MINOR }
+            }
             defaultConfig {
                 minSdk = DochaiBuild.MIN_SDK
                 consumerProguardFiles("consumer-rules.pro")
@@ -24,6 +26,8 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             lint {
                 warningsAsErrors = false
                 abortOnError = true
+                // Production sources are linted; test sources are not (their runtime classpath pulls Robolectric native jars).
+                ignoreTestSources = true
                 checkReleaseBuilds = true
             }
             testOptions {

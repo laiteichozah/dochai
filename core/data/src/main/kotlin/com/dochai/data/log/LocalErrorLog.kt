@@ -15,19 +15,19 @@ class LocalErrorLog(
     private val clock: ClockProvider,
     private val io: CoroutineDispatcher,
     private val maxEntries: Int = MAX_ENTRIES,
-) {
+) : com.dochai.domain.log.DiagnosticsLog {
     private val file = File(context.filesDir, "logs/errors.log")
 
-    suspend fun record(component: String, error: Throwable) = withContext(io) {
+    override suspend fun record(component: String, error: Throwable) = withContext(io) {
         val frame = error.stackTrace.firstOrNull()?.let { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" } ?: "?"
         append("${clock.now()} $component ${error.javaClass.simpleName} at $frame")
     }
 
-    suspend fun entries(): List<String> = withContext(io) {
+    override suspend fun entries(): List<String> = withContext(io) {
         if (file.exists()) file.readLines().filter { it.isNotBlank() }.asReversed() else emptyList()
     }
 
-    suspend fun clear() = withContext(io) { file.delete(); Unit }
+    override suspend fun clear() = withContext(io) { file.delete(); Unit }
 
     private fun append(line: String) {
         file.parentFile?.mkdirs()

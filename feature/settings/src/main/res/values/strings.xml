@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+
+    <string name="settings_general">General</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_summary">Gentle vibration when you tap or confirm.</string>
+
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme_system">Match system</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_dynamic_color">Use wallpaper colors</string>
+    <string name="settings_dynamic_color_summary">Takes colors from your wallpaper instead of Dochai\'s own.</string>
+
+    <string name="settings_privacy">Privacy &amp; data</string>
+    <string name="settings_privacy_intro">Everything stays on this device. Dochai has no account, no analytics and no internet permission.</string>
+    <string name="settings_retention_title">Keep history</string>
+    <string name="settings_retention_forever">Forever</string>
+    <string name="settings_retention_90">For 90 days</string>
+    <string name="settings_retention_30">For 30 days</string>
+    <string name="settings_retention_7">For 7 days</string>
+    <string name="settings_retention_none">Don\'t save</string>
+    <string name="settings_retention_none_summary">New conversations aren\'t saved. History already saved stays until you delete it.</string>
+    <string name="settings_incognito">Incognito</string>
+    <string name="settings_incognito_summary">Nothing you say is saved while this is on.</string>
+    <string name="settings_export">Export history</string>
+    <string name="settings_export_summary">Share your saved conversations as a JSON file.</string>
+    <string name="settings_export_empty">There is no saved history to export.</string>
+    <string name="settings_export_failed">Couldn\'t create the export. Nothing was shared.</string>
+    <string name="settings_export_share">Export history</string>
+    <string name="settings_delete_all">Delete all app data</string>
+    <string name="settings_delete_all_summary">Removes saved conversations, settings and the error log.</string>
+    <string name="settings_delete_all_title">Delete all app data?</string>
+    <string name="settings_delete_all_message">Conversations, settings and the error log are erased from this device. This can\'t be undone.</string>
+    <string name="settings_delete_all_confirm">Delete everything</string>
+    <string name="settings_delete_all_done">All app data deleted</string>
+    <string name="settings_delete_all_failed">Couldn\'t delete everything. Try again.</string>
+    <string name="settings_cancel">Cancel</string>
+
+    <string name="settings_permissions">Permissions</string>
+    <string name="settings_permissions_network">Internet access</string>
+    <string name="settings_permissions_network_none">None. This build doesn\'t ask for the internet permission, so it can\'t connect to anything.</string>
+    <string name="settings_permissions_network_present">This build declares the internet permission. That is unexpected for Dochai; please report it.</string>
+    <string name="settings_permissions_requested">Permissions this build requests</string>
+    <string name="settings_permissions_requested_none">None</string>
+    <string name="settings_permissions_later">Coming later</string>
+    <string name="settings_permissions_later_summary">Microphone, notifications, contacts and similar access will be asked for only when a feature needs it, with a clear explanation first.</string>
+
+    <string name="settings_about_row">About Dochai</string>
+    <string name="settings_diagnostics_row">Diagnostics</string>
+    <string name="settings_diagnostics_row_summary">Local error log. Nothing is sent anywhere.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_wordmark">Dochai</string>
+    <string name="about_tagline">An offline-first assistant that does what you ask and keeps what you say on your device.</string>
+    <string name="about_version">Version</string>
+    <string name="about_version_value">%1$s (%2$d)</string>
+    <string name="about_build_debug">Debug build</string>
+    <string name="about_build_release">Release build</string>
+    <string name="about_how_title">How it works</string>
+    <string name="about_how_body">Dochai follows a fixed set of rules on this device. It doesn\'t use a generative AI model, it doesn\'t guess, and when it can\'t do something it says so.</string>
+    <string name="about_licenses_title">Open-source licenses</string>
+    <string name="about_licenses_body">Inter, Cinzel and Cormorant Garamond fonts (SIL Open Font License 1.1). Android Jetpack, Jetpack Compose, Room, Hilt and Navigation (Apache License 2.0). Kotlin, kotlinx.coroutines and kotlinx.serialization (Apache License 2.0). Full texts ship with the source in the licenses folder.</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="diagnostics_intro">When something fails, Dochai notes when and what kind of failure it was — never what you said. This list stays on your device unless you share it.</string>
+    <string name="diagnostics_empty_title">No errors recorded</string>
+    <string name="diagnostics_empty_message">If something goes wrong, it will be listed here.</string>
+    <string name="diagnostics_share">Share report</string>
+    <string name="diagnostics_clear">Clear log</string>
+    <string name="diagnostics_cleared">Log cleared</string>
+    <string name="diagnostics_share_chooser">Share error report</string>
+    <string name="diagnostics_report_header">Dochai error report (version %1$s)</string>
+</resources>

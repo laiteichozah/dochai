@@ -11,6 +11,9 @@ internal fun VersionCatalog.plugin(alias: String) = findPlugin(alias).get().get(
 
 object DochaiBuild {
     const val COMPILE_SDK = 37
+
+    /** Compose 1.13 requires API 37.1 to compile against; targetSdk (runtime behavior) stays at 37. */
+    const val COMPILE_SDK_MINOR = 1
     const val MIN_SDK = 26
     const val TARGET_SDK = 37
 }
@@ -23,6 +26,22 @@ internal fun Project.alignCoroutines() {
             if (requested.group == "org.jetbrains.kotlinx" && requested.name.startsWith("kotlinx-coroutines")) {
                 useVersion(version)
                 because("single coroutines version across the build")
+            }
+        }
+    }
+}
+
+/**
+ * Hilt 2.61 bundles a Kotlin metadata reader that stops at 2.4, while Kotlin 2.5 writes 2.5 metadata.
+ * Forcing kotlin-metadata-jvm to the compiler's version on the annotation-processor classpath lets Hilt read it.
+ */
+internal fun Project.alignKotlinMetadata() {
+    val version = libs.findVersion("kotlin").get().requiredVersion
+    configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+                useVersion(version)
+                because("Hilt must read the metadata the Kotlin compiler writes")
             }
         }
     }

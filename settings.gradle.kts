@@ -17,10 +17,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "dochai"
 
-// include(":app")
+include(":app")
 include(":core:domain")
 include(":core:data")
 include(":core:designsystem")
 include(":core:testing")
-// include(":feature:assistant")
-// include(":feature:settings")
+include(":feature:assistant")
+include(":feature:settings")

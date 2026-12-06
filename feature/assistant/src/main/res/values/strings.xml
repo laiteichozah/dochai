@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Assistant -->
+    <string name="assistant_wordmark">Dochai</string>
+    <string name="assistant_readiness_incomplete">Setup incomplete — coming in a later update</string>
+    <string name="assistant_new_chat">New conversation</string>
+    <string name="assistant_open_settings">Settings</string>
+    <string name="assistant_greeting_morning">Good morning</string>
+    <string name="assistant_greeting_afternoon">Good afternoon</string>
+    <string name="assistant_greeting_evening">Good evening</string>
+    <string name="assistant_greeting_subtitle">I work offline. Ask me the time, the date or your battery, or tell me to open an app.</string>
+    <string name="assistant_starter_time">What time is it?</string>
+    <string name="assistant_starter_date">What\'s the date today?</string>
+    <string name="assistant_starter_battery">Battery level</string>
+    <string name="assistant_starter_open">Open Camera</string>
+    <string name="assistant_starter_help">What can you do?</string>
+    <string name="assistant_not_saved">This conversation isn\'t being saved.</string>
+    <string name="assistant_working">Working on it</string>
+    <string name="assistant_loading_failed">Couldn\'t load this conversation.</string>
+    <string name="assistant_error_generic">Something went wrong on my side. Nothing was changed. You can try again.</string>
+    <string name="assistant_copied">Copied</string>
+    <string name="assistant_message_deleted">Message deleted</string>
+    <string name="assistant_share_chooser">Share message</string>
+
+    <!-- Result cards -->
+    <string name="card_time">Time</string>
+    <string name="card_battery">Battery</string>
+    <string name="card_launched">Launched</string>
+    <string name="card_launch_failed">Couldn\'t launch</string>
+    <string name="card_confirm">Confirm</string>
+    <string name="card_cancel">Cancel</string>
+
+    <!-- Navigation -->
+    <string name="nav_assistant">Assistant</string>
+    <string name="nav_history">History</string>
+    <string name="nav_commands">Commands</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_search_hint">Search conversations</string>
+    <string name="history_clear_search">Clear search</string>
+    <string name="history_empty_title">No conversations yet</string>
+    <string name="history_empty_message">Conversations you have with Dochai show up here. They stay on this device.</string>
+    <string name="history_empty_action">Start a conversation</string>
+    <string name="history_no_results">No conversations match \"%1$s\".</string>
+    <string name="history_off_notice">History is off, so new conversations aren\'t being saved. You can change this in Settings.</string>
+    <string name="history_untitled">New conversation</string>
+    <plurals name="history_messages">
+        <item quantity="one">%1$d message</item>
+        <item quantity="other">%1$d messages</item>
+    </plurals>
+    <string name="history_delete">Delete conversation</string>
+    <string name="history_delete_all">Delete all history</string>
+    <string name="history_delete_confirm_title">Delete this conversation?</string>
+    <string name="history_delete_confirm_message">This can\'t be undone. It is removed from this device only.</string>
+    <string name="history_delete_all_confirm_title">Delete all history?</string>
+    <string name="history_delete_all_confirm_message">Every saved conversation is removed from this device. This can\'t be undone.</string>
+    <string name="history_delete_confirm">Delete</string>
+    <string name="history_cancel">Cancel</string>
+    <string name="history_deleted">Conversation deleted</string>
+    <string name="history_all_deleted">History deleted</string>
+
+    <!-- Commands -->
+    <string name="commands_title">Commands</string>
+    <string name="commands_intro">Tap an example to try it. Dochai understands everyday wording, so you don\'t need these exact words.</string>
+    <string name="commands_coming_later_title">Coming later</string>
+    <string name="commands_coming_later_message">Calls, messages, alarms, reminders, voice and more arrive in later updates. They aren\'t available yet.</string>
+    <string name="commands_empty">No commands are available.</string>
+</resources>

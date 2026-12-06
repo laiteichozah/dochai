@@ -71,6 +71,19 @@ object DataModule {
     fun battery(@ApplicationContext context: Context): BatteryInfoProvider = SystemBatteryInfoProvider(context)
 
     @Provides @Singleton
+    fun formats(@ApplicationContext context: Context): com.dochai.domain.device.DeviceFormats = com.dochai.data.device.AndroidDeviceFormats(context)
+
+    @Provides @Singleton
     fun errorLog(@ApplicationContext context: Context, clock: ClockProvider, @IoDispatcher io: CoroutineDispatcher) =
         LocalErrorLog(context, clock, io)
+
+    @Provides
+    fun errorReporter(log: LocalErrorLog): com.dochai.domain.log.ErrorReporter = log
+
+    @Provides
+    fun diagnosticsLog(log: LocalErrorLog): com.dochai.domain.log.DiagnosticsLog = log
+
+    @Provides @Singleton
+    fun appInfo(@ApplicationContext context: Context): com.dochai.domain.device.AppInfoProvider =
+        com.dochai.data.device.PackageAppInfoProvider(context)
 }
