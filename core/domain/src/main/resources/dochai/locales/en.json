@@ -1,0 +1,1289 @@
+{
+  "locale": "en",
+  "displayName": "English",
+  "policy": {
+    "expandContractions": true,
+    "convertNumberWords": true,
+    "stripDiacritics": false
+  },
+  "normalization": {
+    "contractions": {
+      "what's": "what is",
+      "whats": "what is",
+      "it's": "it is",
+      "that's": "that is",
+      "there's": "there is",
+      "how's": "how is",
+      "who's": "who is",
+      "where's": "where is",
+      "when's": "when is",
+      "here's": "here is",
+      "i'm": "i am",
+      "you're": "you are",
+      "we're": "we are",
+      "they're": "they are",
+      "what're": "what are",
+      "don't": "do not",
+      "dont": "do not",
+      "doesn't": "does not",
+      "didn't": "did not",
+      "can't": "can not",
+      "cannot": "can not",
+      "won't": "will not",
+      "isn't": "is not",
+      "wasn't": "was not",
+      "aren't": "are not",
+      "let's": "let us",
+      "i'd": "i would",
+      "i'll": "i will",
+      "i've": "i have",
+      "you'd": "you would",
+      "you'll": "you will",
+      "gonna": "going to",
+      "wanna": "want to",
+      "gotta": "got to",
+      "dochai's": "dochai"
+    },
+    "leadingFillers": [
+      "can you please",
+      "could you please",
+      "would you please",
+      "will you please",
+      "can you",
+      "could you",
+      "would you",
+      "will you",
+      "please",
+      "kindly",
+      "i want you to",
+      "i would like you to",
+      "i would like to",
+      "i want to",
+      "i need you to",
+      "i need to",
+      "go ahead and",
+      "hey dochai",
+      "ok dochai",
+      "okay dochai",
+      "yo dochai",
+      "hey",
+      "ok",
+      "okay",
+      "now",
+      "so",
+      "um",
+      "uh",
+      "hmm",
+      "just"
+    ],
+    "trailingFillers": [
+      "please",
+      "for me",
+      "right now",
+      "now",
+      "thanks",
+      "thank you",
+      "if you can",
+      "real quick",
+      "quickly",
+      "again please"
+    ],
+    "numberWords": {
+      "zero": 0,
+      "one": 1,
+      "two": 2,
+      "three": 3,
+      "four": 4,
+      "five": 5,
+      "six": 6,
+      "seven": 7,
+      "eight": 8,
+      "nine": 9,
+      "ten": 10,
+      "eleven": 11,
+      "twelve": 12,
+      "thirteen": 13,
+      "fourteen": 14,
+      "fifteen": 15,
+      "sixteen": 16,
+      "seventeen": 17,
+      "eighteen": 18,
+      "nineteen": 19,
+      "twenty": 20,
+      "thirty": 30,
+      "forty": 40,
+      "fifty": 50,
+      "sixty": 60,
+      "seventy": 70,
+      "eighty": 80,
+      "ninety": 90,
+      "hundred": 100
+    },
+    "timeWords": {
+      "halfPast": [
+        "half past",
+        "half after"
+      ],
+      "quarterPast": [
+        "quarter past",
+        "quarter after"
+      ],
+      "quarterTo": [
+        "quarter to",
+        "quarter of"
+      ],
+      "oclock": [
+        "oclock"
+      ],
+      "loneOneUnits": [
+        "minute",
+        "minutes",
+        "hour",
+        "hours",
+        "day",
+        "days",
+        "week",
+        "weeks",
+        "month",
+        "months",
+        "second",
+        "seconds",
+        "am",
+        "pm"
+      ],
+      "loneOnePrefixes": [
+        "at",
+        "in",
+        "for",
+        "after",
+        "before",
+        "past",
+        "to"
+      ]
+    }
+  },
+  "lexicon": {
+    "weekdays": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "am": "AM",
+    "pm": "PM",
+    "dateFormat": "{weekday}, {day} {month} {year}",
+    "dateFormatNoWeekday": "{day} {month} {year}",
+    "relativeDays": {
+      "today": 0,
+      "tonight": 0,
+      "tomorrow": 1,
+      "yesterday": -1,
+      "day after tomorrow": 2,
+      "day before yesterday": -2
+    },
+    "dateWords": {
+      "next": [
+        "next"
+      ],
+      "last": [
+        "last",
+        "previous"
+      ],
+      "this": [
+        "this",
+        "coming",
+        "upcoming"
+      ],
+      "on": [
+        "on",
+        "for"
+      ],
+      "in": [
+        "in",
+        "after"
+      ],
+      "ago": [
+        "ago"
+      ],
+      "day": [
+        "day",
+        "days"
+      ],
+      "week": [
+        "week",
+        "weeks"
+      ],
+      "month": [
+        "month",
+        "months"
+      ],
+      "articles": [
+        "the"
+      ],
+      "single": [
+        "a",
+        "an"
+      ],
+      "connectors": [
+        "of"
+      ]
+    },
+    "labels": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "yesterday": "Yesterday",
+      "dayAfterTomorrow": "The day after tomorrow",
+      "dayBeforeYesterday": "The day before yesterday",
+      "next": "Next {weekday}",
+      "last": "Last {weekday}",
+      "weekday": "{weekday}",
+      "inDays": "In {n} days",
+      "inDaysOne": "In 1 day",
+      "daysAgo": "{n} days ago",
+      "daysAgoOne": "1 day ago",
+      "absolute": "{month} {day}"
+    },
+    "units": {
+      "hour": [
+        "hour",
+        "hours"
+      ],
+      "minute": [
+        "minute",
+        "minutes"
+      ]
+    },
+    "dayparts": {
+      "morning": {
+        "fromHour": 5,
+        "toHour": 12
+      },
+      "afternoon": {
+        "fromHour": 12,
+        "toHour": 17
+      },
+      "evening": {
+        "fromHour": 17,
+        "toHour": 22
+      },
+      "night": {
+        "fromHour": 22,
+        "toHour": 5
+      }
+    }
+  },
+  "stopwords": [
+    "what",
+    "is",
+    "the",
+    "a",
+    "an",
+    "it",
+    "my",
+    "me",
+    "of",
+    "to",
+    "do",
+    "does",
+    "you",
+    "your",
+    "i",
+    "am",
+    "are",
+    "can",
+    "tell",
+    "show",
+    "on",
+    "in",
+    "for",
+    "at",
+    "and",
+    "about",
+    "how",
+    "much",
+    "there",
+    "that",
+    "this",
+    "any",
+    "have",
+    "has",
+    "get",
+    "give",
+    "with",
+    "we",
+    "be",
+    "go"
+  ],
+  "common": {
+    "fallback": [
+      "I'm not sure what you mean. Here's what I can do:",
+      "I didn't understand that. Try one of these:"
+    ],
+    "did_you_mean": [
+      "Did you mean one of these?"
+    ],
+    "ambiguous": [
+      "That could mean two things. Which did you mean?"
+    ],
+    "empty": [
+      "I didn't catch anything. Type a command, like \"What time is it?\""
+    ],
+    "internal_error": [
+      "Something went wrong on my side. Please try again."
+    ],
+    "nothing_pending": [
+      "Nothing is waiting for a yes or no."
+    ],
+    "confirm_declined": [
+      "Okay, I won't do that."
+    ],
+    "missing_slot": [
+      "I need a bit more to go on. Could you say that again?"
+    ]
+  },
+  "intents": {
+    "greeting": {
+      "title": "Say hello",
+      "description": "Greet Dochai.",
+      "category": "Chat",
+      "aliases": [
+        "hello",
+        "hi",
+        "hey",
+        "hey there",
+        "hello there",
+        "hi there",
+        "howdy",
+        "yo",
+        "hiya",
+        "greetings",
+        "morning",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hi dochai",
+        "hello dochai",
+        "hey dochai",
+        "good morning dochai",
+        "good afternoon dochai",
+        "good evening dochai",
+        "sup"
+      ],
+      "examples": [
+        "Hello"
+      ],
+      "responses": {
+        "reply": [
+          "Hello. What can I do for you?",
+          "Hi there. How can I help?"
+        ],
+        "reply_morning": [
+          "Good morning. What can I do for you?",
+          "Good morning. How can I help?"
+        ],
+        "reply_afternoon": [
+          "Good afternoon. What can I do for you?",
+          "Good afternoon. How can I help?"
+        ],
+        "reply_evening": [
+          "Good evening. What can I do for you?",
+          "Good evening. How can I help?"
+        ],
+        "reply_night": [
+          "Hello. What can I do for you?",
+          "Hi there. How can I help tonight?"
+        ]
+      }
+    },
+    "how_are_you": {
+      "aliases": [
+        "how are you",
+        "how are you doing",
+        "how are you today",
+        "how is it going",
+        "how do you do",
+        "you ok",
+        "are you ok",
+        "are you well",
+        "what is up",
+        "how are things",
+        "how have you been"
+      ],
+      "examples": [
+        "How are you?"
+      ],
+      "responses": {
+        "reply": [
+          "I'm ready to help. What would you like to do?",
+          "Doing well, thanks for asking. What can I do for you?"
+        ]
+      }
+    },
+    "thanks": {
+      "aliases": [
+        "thanks",
+        "thank you",
+        "thanks a lot",
+        "thank you very much",
+        "thanks so much",
+        "thank you so much",
+        "many thanks",
+        "cheers",
+        "much appreciated",
+        "great thanks",
+        "thanks dochai",
+        "thank you dochai",
+        "ta",
+        "thx",
+        "appreciate it",
+        "i appreciate it",
+        "that is great thanks",
+        "perfect thanks"
+      ],
+      "examples": [
+        "Thanks"
+      ],
+      "responses": {
+        "reply": [
+          "You're welcome.",
+          "Anytime.",
+          "Happy to help."
+        ]
+      }
+    },
+    "help": {
+      "title": "Help",
+      "description": "See what Dochai can do right now.",
+      "category": "Chat",
+      "aliases": [
+        "help",
+        "help me",
+        "i need help",
+        "what can you do",
+        "what can you help with",
+        "what do you do",
+        "what are you capable of",
+        "what are your capabilities",
+        "capabilities",
+        "show me what you can do",
+        "what can i ask",
+        "what can i say",
+        "what can i ask you",
+        "how do i use this",
+        "how does this work",
+        "how do you work",
+        "what are you",
+        "who are you",
+        "what can you do for me",
+        "what are you good at"
+      ],
+      "examples": [
+        "What can you do?",
+        "Help"
+      ],
+      "responses": {
+        "reply": [
+          "I can tell you the time, the date and your battery level, and open apps, all without a connection. Try one of these:"
+        ],
+        "intro": [
+          "Here are a few things to try."
+        ]
+      }
+    },
+    "show_commands": {
+      "title": "Show all commands",
+      "description": "Open the list of everything Dochai can do.",
+      "category": "Chat",
+      "aliases": [
+        "commands",
+        "show commands",
+        "show all commands",
+        "list commands",
+        "list of commands",
+        "command list",
+        "what are your commands",
+        "all commands",
+        "show me the commands",
+        "open commands",
+        "show the commands",
+        "list all commands",
+        "view commands"
+      ],
+      "examples": [
+        "Show all commands"
+      ],
+      "responses": {
+        "reply": [
+          "Here's everything I can do."
+        ]
+      }
+    },
+    "time": {
+      "title": "Time",
+      "description": "Tell you the current time, in your 12 or 24-hour format.",
+      "category": "Basics",
+      "aliases": [
+        "time",
+        "the time",
+        "current time",
+        "the current time",
+        "time now",
+        "what time is it",
+        "what is the time",
+        "what is the current time",
+        "what time",
+        "tell me the time",
+        "tell me what time it is",
+        "got the time",
+        "do you have the time",
+        "show the time",
+        "show me the time",
+        "check the time",
+        "what time is it again",
+        "what is the time again",
+        "and the time",
+        "and what time is it",
+        "what about the time",
+        "how about the time",
+        "time please",
+        "clock",
+        "what time do you have",
+        "what is the time on this phone",
+        "what time is it here",
+        "time here",
+        "local time"
+      ],
+      "examples": [
+        "What time is it?",
+        "Tell me the time"
+      ],
+      "responses": {
+        "reply": [
+          "It's {time}.",
+          "The time is {time}.",
+          "It's {time} right now."
+        ]
+      }
+    },
+    "date": {
+      "title": "Date",
+      "description": "Tell you today's date, or the date of tomorrow, next Friday, Dec 25 and more.",
+      "category": "Basics",
+      "aliases": [
+        "date",
+        "the date",
+        "todays date",
+        "what is todays date",
+        "what is the date",
+        "what is the date today",
+        "what date is it",
+        "what date is it today",
+        "what day is it",
+        "what day is it today",
+        "what is today",
+        "what day is today",
+        "what is the day today",
+        "tell me the date",
+        "tell me what day it is",
+        "show the date",
+        "check the date",
+        "current date",
+        "the current date",
+        "and the date",
+        "what about the date",
+        "how about the date",
+        "and what day is it",
+        "what is the day",
+        "what is the day today",
+        "what is today date",
+        "show me the date",
+        "date today",
+        "day today"
+      ],
+      "patterns": [
+        {
+          "pattern": "what is [the] date [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "what date is [it] [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "what day is [it] [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "what (day|date) was [it] [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "what was [the] date [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "what day will it be [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "what will [the] date be [on|for] [the] {when}",
+          "confidence": 0.93
+        },
+        {
+          "pattern": "[the] date [on|for] [the] {when}",
+          "confidence": 0.9
+        },
+        {
+          "pattern": "what is [the] {when}",
+          "confidence": 0.91
+        },
+        {
+          "pattern": "(and|what about|how about) [the] {when}",
+          "confidence": 0.91,
+          "requiresContext": [
+            "date",
+            "time",
+            "battery"
+          ]
+        }
+      ],
+      "examples": [
+        "What's the date?",
+        "What day is next Friday?",
+        "What's the date tomorrow?"
+      ],
+      "responses": {
+        "today": [
+          "Today is {weekday}, {date}.",
+          "It's {weekday}, {date}."
+        ],
+        "future": [
+          "{label} is {weekday}, {date}."
+        ],
+        "past": [
+          "{label} was {weekday}, {date}."
+        ],
+        "future_weekday": [
+          "{label} is {date}."
+        ],
+        "past_weekday": [
+          "{label} was {date}."
+        ]
+      }
+    },
+    "battery": {
+      "title": "Battery",
+      "description": "Battery level, whether it's charging, and time to full when Android reports it.",
+      "category": "Basics",
+      "aliases": [
+        "battery",
+        "battery level",
+        "battery status",
+        "battery percentage",
+        "battery percent",
+        "battery life",
+        "how much battery",
+        "how much battery is left",
+        "how much battery do i have",
+        "how much battery do i have left",
+        "how much charge",
+        "how much charge is left",
+        "what is my battery",
+        "what is my battery level",
+        "what is my battery at",
+        "what is the battery level",
+        "what is my battery percentage",
+        "check battery",
+        "check my battery",
+        "check the battery",
+        "show battery",
+        "show my battery",
+        "my battery",
+        "how is my battery",
+        "how is the battery",
+        "is my phone charging",
+        "is it charging",
+        "am i charging",
+        "is my battery charging",
+        "charge level",
+        "charging status",
+        "how charged is my phone",
+        "how long until full",
+        "how long until my battery is full",
+        "how long till my battery is full",
+        "when will my phone be charged",
+        "how long to charge",
+        "how long until charged",
+        "how long to full charge",
+        "and the battery",
+        "what about the battery",
+        "how about the battery",
+        "what is the battery",
+        "what is the battery at",
+        "battery left",
+        "how much juice is left",
+        "is my phone fully charged"
+      ],
+      "examples": [
+        "Battery level",
+        "Is my phone charging?"
+      ],
+      "responses": {
+        "level": [
+          "Battery is at {level}%.",
+          "You have {level}% battery left."
+        ],
+        "charging": [
+          "Battery is at {level}% and charging.",
+          "Charging, and at {level}%."
+        ],
+        "charging_eta": [
+          "Battery is at {level}% and charging, about {eta} to full.",
+          "Charging at {level}%, about {eta} until full."
+        ],
+        "full": [
+          "Battery is full, at {level}%."
+        ],
+        "saver_suffix": [
+          "Battery Saver is on."
+        ],
+        "unavailable": [
+          "I can't read the battery on this device right now."
+        ]
+      }
+    },
+    "open_app": {
+      "title": "Open apps",
+      "description": "Open any installed app. Typos and partial names work; if two apps match, I'll ask.",
+      "category": "Apps",
+      "aliases": [
+        "open",
+        "open app",
+        "open an app",
+        "launch app",
+        "launch an app",
+        "start app",
+        "open something",
+        "launch something"
+      ],
+      "patterns": [
+        {
+          "pattern": "(open|launch|start|run|load|fire up|bring up|switch to|go to|take me to) [up] [the] [my] {app} [app]"
+        }
+      ],
+      "examples": [
+        "Open Camera",
+        "Launch Settings"
+      ],
+      "responses": {
+        "opening": [
+          "Opening {app}.",
+          "Opening {app} now."
+        ],
+        "ambiguous": [
+          "A few apps could be \"{app}\". Which one?"
+        ],
+        "not_found": [
+          "I couldn't find an app called \"{app}\"."
+        ],
+        "gone": [
+          "{app} doesn't seem to be installed any more."
+        ],
+        "failed": [
+          "I couldn't open {app}. You can open it from your launcher."
+        ],
+        "no_apps": [
+          "I can't see any apps to open on this device."
+        ],
+        "which_app": [
+          "Which app should I open?"
+        ]
+      }
+    },
+    "open_again": {
+      "aliases": [
+        "open it again",
+        "open that again",
+        "open it",
+        "open that",
+        "launch it again",
+        "open the same app",
+        "open the same app again",
+        "again",
+        "do that again",
+        "once more",
+        "open it once more",
+        "open that app again",
+        "launch it",
+        "launch that again",
+        "open that one again",
+        "open this again"
+      ],
+      "examples": [
+        "Open it again"
+      ],
+      "responses": {
+        "which": [
+          "Which app should I open?"
+        ]
+      }
+    },
+    "open_own_settings": {
+      "title": "Dochai settings",
+      "description": "Open Dochai's own settings.",
+      "category": "Apps",
+      "aliases": [
+        "open dochai settings",
+        "dochai settings",
+        "open settings in dochai",
+        "go to dochai settings",
+        "open dochai preferences",
+        "show dochai settings",
+        "open my dochai settings",
+        "dochai preferences",
+        "open the dochai settings"
+      ],
+      "patterns": [
+        {
+          "pattern": "(open|show|go to|launch) [the] dochai [app] (settings|preferences)",
+          "confidence": 0.97
+        },
+        {
+          "pattern": "(open|show) [the] settings (in|of|for) dochai [app]",
+          "confidence": 0.97
+        }
+      ],
+      "examples": [
+        "Open Dochai settings"
+      ],
+      "responses": {
+        "reply": [
+          "Opening Dochai settings."
+        ]
+      }
+    },
+    "clear_chat": {
+      "title": "Clear chat",
+      "description": "Start a fresh chat. The old one stays in History.",
+      "category": "Chat",
+      "aliases": [
+        "clear chat",
+        "clear the chat",
+        "clear conversation",
+        "clear this conversation",
+        "clear this chat",
+        "clear the conversation",
+        "new chat",
+        "new conversation",
+        "start a new chat",
+        "start a new conversation",
+        "start over",
+        "reset chat",
+        "reset the chat",
+        "clean chat",
+        "clear screen",
+        "clear the screen"
+      ],
+      "examples": [
+        "Clear chat"
+      ],
+      "responses": {
+        "reply": [
+          "Started a fresh chat. The last one is in History."
+        ],
+        "reply_discarded": [
+          "Chat cleared."
+        ],
+        "confirm": [
+          "Clear this chat? It isn't being saved, so it can't be brought back."
+        ]
+      }
+    },
+    "repeat_last": {
+      "title": "Repeat that",
+      "description": "Say my last answer again.",
+      "category": "Chat",
+      "aliases": [
+        "repeat that",
+        "repeat",
+        "say that again",
+        "say it again",
+        "what did you say",
+        "what was that",
+        "come again",
+        "pardon",
+        "sorry what",
+        "repeat it",
+        "repeat the last answer",
+        "say again"
+      ],
+      "examples": [
+        "Repeat that"
+      ],
+      "responses": {
+        "nothing": [
+          "There's nothing to repeat yet."
+        ]
+      }
+    },
+    "cancel": {
+      "aliases": [
+        "cancel",
+        "cancel that",
+        "never mind",
+        "nevermind",
+        "forget it",
+        "forget that",
+        "stop",
+        "stop that",
+        "scrap that",
+        "abort",
+        "dismiss",
+        "leave it",
+        "skip it"
+      ],
+      "examples": [
+        "Cancel"
+      ],
+      "responses": {
+        "reply": [
+          "Okay, cancelled."
+        ],
+        "nothing": [
+          "There's nothing to cancel."
+        ]
+      }
+    },
+    "affirm": {
+      "aliases": [
+        "yes",
+        "yeah",
+        "yep",
+        "yup",
+        "sure",
+        "ok",
+        "okay",
+        "do it",
+        "go ahead",
+        "confirm",
+        "please do",
+        "that is right",
+        "correct",
+        "sounds good",
+        "absolutely",
+        "of course",
+        "yes please",
+        "affirmative"
+      ],
+      "examples": [
+        "Yes"
+      ],
+      "responses": {
+        "reply": [
+          "Nothing is waiting for an answer. What would you like to do?"
+        ]
+      }
+    },
+    "deny": {
+      "aliases": [
+        "no",
+        "nope",
+        "nah",
+        "do not",
+        "do not do it",
+        "not now",
+        "negative",
+        "absolutely not",
+        "no way",
+        "do not do that"
+      ],
+      "examples": [
+        "No"
+      ],
+      "responses": {
+        "reply": [
+          "Okay. Nothing is waiting for an answer, so there's nothing to cancel."
+        ]
+      }
+    },
+    "needs_internet": {
+      "patterns": [
+        {
+          "pattern": "[what is] [the] (weather|weather forecast|forecast|temperature) [like] [outside] [today|tonight|tomorrow|now|this week|this weekend]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "pattern": "[what is] [the] (weather|forecast) (in|for|at) {place}",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "pattern": "(is it|will it|is it going to) (rain|snow|be sunny|be cold|be hot|be cloudy|be windy|be warm) [today|tonight|tomorrow|now|later|outside]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "pattern": "is it (sunny|rainy|cloudy|cold|hot|warm|windy|raining|snowing) [today|tonight|tomorrow|now|outside]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "pattern": "how (hot|cold|warm) is it [today|outside|now]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "pattern": "do i need (an umbrella|a jacket|a coat)",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "pattern": "[what is] [the] (news|headlines|latest news|top stories|top headlines) [today]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "news"
+          }
+        },
+        {
+          "pattern": "(any|latest) news",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "news"
+          }
+        },
+        {
+          "pattern": "what is (happening|going on) in the world",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "news"
+          }
+        },
+        {
+          "pattern": "(search|google|look up|lookup|find online) [for] {topic}",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "search"
+          }
+        },
+        {
+          "pattern": "search (the web|the internet|online) for {topic}",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "search"
+          }
+        },
+        {
+          "pattern": "(who is|who was|who are|who were) {topic}",
+          "confidence": 0.86,
+          "attrs": {
+            "kind": "search"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "(what is|what are|what was|what were) {topic}",
+          "confidence": 0.86,
+          "attrs": {
+            "kind": "search"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "how (tall|old|far|big|long|many|much) {topic}",
+          "confidence": 0.86,
+          "attrs": {
+            "kind": "search"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "(define|definition of|meaning of) {topic}",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "search"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "what does {topic} mean",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "search"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "tell me about {topic}",
+          "confidence": 0.88,
+          "attrs": {
+            "kind": "search"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "[what is|how is] [the] traffic [like] [today|now]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "traffic"
+          }
+        },
+        {
+          "pattern": "traffic (to|on|near|in) {place}",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "traffic"
+          }
+        },
+        {
+          "pattern": "[what is] [the] time in {place}",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "world_time"
+          }
+        },
+        {
+          "pattern": "what time is it in {place}",
+          "confidence": 0.96,
+          "attrs": {
+            "kind": "world_time"
+          }
+        },
+        {
+          "pattern": "time (at|in) {place}",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "world_time"
+          }
+        },
+        {
+          "pattern": "(what is the score|latest scores|live scores|who won)",
+          "confidence": 0.92,
+          "attrs": {
+            "kind": "sports"
+          }
+        },
+        {
+          "pattern": "who won [the] {topic}",
+          "confidence": 0.92,
+          "attrs": {
+            "kind": "sports"
+          }
+        },
+        {
+          "pattern": "[what is] [the] (stock market|stocks|bitcoin price|crypto prices|stock price)",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "stocks"
+          }
+        },
+        {
+          "pattern": "(price of|stock price of) {topic}",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "stocks"
+          }
+        },
+        {
+          "pattern": "(directions|navigate|route) (to|for) {place}",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "generic"
+          }
+        },
+        {
+          "pattern": "how do i get to {place}",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "generic"
+          }
+        },
+        {
+          "pattern": "where is {place}",
+          "confidence": 0.86,
+          "attrs": {
+            "kind": "generic"
+          },
+          "generic": true
+        },
+        {
+          "pattern": "(translate|check my email|check email|download|stream|play music online)",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "generic"
+          }
+        },
+        {
+          "pattern": "translate {topic}",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "generic"
+          }
+        }
+      ],
+      "alternatives": [
+        "time",
+        "date",
+        "battery"
+      ],
+      "examples": [
+        "What's the weather?"
+      ],
+      "responses": {
+        "weather": [
+          "I work offline, so I can't check the weather."
+        ],
+        "news": [
+          "I work offline, so I can't read the news."
+        ],
+        "search": [
+          "I work offline, so I can't search the web."
+        ],
+        "traffic": [
+          "I work offline, so I can't check traffic."
+        ],
+        "world_time": [
+          "I can only tell the time on this phone, so I can't check the time in {place}."
+        ],
+        "sports": [
+          "I work offline, so I can't look up scores."
+        ],
+        "stocks": [
+          "I work offline, so I can't check prices."
+        ],
+        "generic": [
+          "That needs the internet, and I work offline. Here's what I can do instead:"
+        ]
+      }
+    }
+  }
+}

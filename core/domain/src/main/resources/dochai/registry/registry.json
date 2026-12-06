@@ -1,0 +1,34 @@
+{
+  "intents": [
+    { "id": "greeting", "risk": "READ_ONLY" },
+    { "id": "how_are_you", "risk": "READ_ONLY" },
+    { "id": "thanks", "risk": "READ_ONLY" },
+    { "id": "help", "risk": "READ_ONLY" },
+    { "id": "show_commands", "risk": "READ_ONLY" },
+    { "id": "time", "risk": "READ_ONLY" },
+    {
+      "id": "date", "risk": "READ_ONLY",
+      "slots": [ { "name": "when", "type": "DATE", "required": false } ]
+    },
+    { "id": "battery", "risk": "READ_ONLY" },
+    {
+      "id": "open_app", "risk": "BENIGN",
+      "slots": [ { "name": "app", "type": "APP", "required": true, "promptKey": "which_app" } ]
+    },
+    { "id": "open_again", "risk": "BENIGN" },
+    { "id": "open_own_settings", "risk": "BENIGN" },
+    { "id": "clear_chat", "risk": "BENIGN", "confirm": "WHEN_IRREVERSIBLE" },
+    { "id": "repeat_last", "risk": "READ_ONLY" },
+    { "id": "cancel", "risk": "READ_ONLY", "hidden": true },
+    { "id": "affirm", "risk": "READ_ONLY", "hidden": true },
+    { "id": "deny", "risk": "READ_ONLY", "hidden": true },
+    {
+      "id": "needs_internet", "risk": "READ_ONLY", "hidden": true,
+      "slots": [
+        { "name": "place", "type": "TEXT" },
+        { "name": "topic", "type": "TEXT" },
+        { "name": "kind", "type": "TEXT" }
+      ]
+    }
+  ]
+}

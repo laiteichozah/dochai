@@ -1,0 +1,7 @@
+# Manifest permission allowlist - Phase 1 (OFFLINE FOUNDATION).
+# The merged release manifest may declare ONLY the permissions listed here.
+# INTERNET, ACCESS_NETWORK_STATE, RUN_USER_INITIATED_JOBS and foreground-service
+# permissions are intentionally absent: they are added in Phase 3 together with the
+# Network Gateway (master prompt Section 13.4). QUERY_ALL_PACKAGES is never allowed.
+#
+# Phase 1 needs no permissions at all (battery, time, app launching via <queries>).

@@ -1,0 +1,337 @@
+# Dochai English utterance corpus, Phase 1. Format: utterance <TAB> expectation
+# run:<intent>[:slot=value...]  must resolve to that intent (slots checked as a subset)
+# nonrun  must NOT execute any intent: clarification or fallback only
+# Several utterances here are deliberately mistyped.
+what time is it	run:time
+What time is it?	run:time
+what's the time	run:time
+whats the time	run:time
+what is the time	run:time
+time	run:time
+the time	run:time
+current time	run:time
+tell me the time	run:time
+can you tell me the time	run:time
+could you please tell me the time	run:time
+hey dochai what time is it	run:time
+ok what time is it	run:time
+what time is it right now	run:time
+what's the time now	run:time
+got the time?	run:time
+do you have the time	run:time
+what time do you have	run:time
+time please	run:time
+show me the time	run:time
+check the time	run:time
+WHAT TIME IS IT	run:time
+  what   time  is it  	run:time
+what time is it?!	run:time
+tell me what time it is	run:time
+wat time is it	run:time
+waht time is it	run:time
+what's the current time	run:time
+what's the date	run:date
+what is the date	run:date
+date	run:date
+today's date	run:date
+what is today's date	run:date
+what date is it	run:date
+what day is it	run:date
+what day is it today	run:date
+what's today	run:date
+what day is today	run:date
+tell me the date	run:date
+what's the date today	run:date
+what is the date today	run:date
+can you tell me what day it is	run:date
+show me the date	run:date
+current date	run:date
+what is the date	run:date
+whats the date	run:date
+what's the date tomorrow	run:date:when=tomorrow
+what is the date tomorrow	run:date:when=tomorrow
+what day is it tomorrow	run:date:when=tomorrow
+what date is tomorrow	run:date:when=tomorrow
+what day is tomorrow	run:date:when=tomorrow
+date tomorrow	run:date:when=tomorrow
+what is tomorrow	run:date:when=tomorrow
+what is the date yesterday	run:date:when=yesterday
+what day is yesterday	run:date:when=yesterday
+what day is yesterday	run:date:when=yesterday
+what day is next Friday	run:date:when=next friday
+what's the date next Friday	run:date:when=next friday
+what date is next friday	run:date:when=next friday
+what day is next friday?	run:date:when=next friday
+what is the date next friday	run:date:when=next friday
+what's the date on Friday	run:date:when=friday
+what day is Friday	run:date:when=friday
+what date is friday	run:date:when=friday
+what is the date on friday	run:date:when=friday
+what day is on friday	run:date:when=friday
+what's the date the day after tomorrow	run:date:when=day after tomorrow
+what day is the day after tomorrow	run:date:when=day after tomorrow
+what day is in 10 days	run:date:when=in 10 days
+what's the date in ten days	run:date:when=in 10 days
+what is the date in 10 days	run:date:when=in 10 days
+what day is Dec 25	run:date:when=dec 25
+what's the date on dec 25	run:date:when=dec 25
+what day is december 25th	run:date:when=december 25th
+what day is 25 december	run:date:when=25 december
+what is the date tomorow	run:date:when=tomorow
+battery	run:battery
+battery level	run:battery
+what's my battery	run:battery
+how much battery do I have	run:battery
+how much battery is left	run:battery
+is my phone charging	run:battery
+am I charging	run:battery
+is it charging	run:battery
+battery status	run:battery
+battery percentage	run:battery
+what is my battery level	run:battery
+check my battery	run:battery
+how's my battery	run:battery
+how is my battery	run:battery
+how long until my battery is full	run:battery
+how long till my battery is full	run:battery
+when will my phone be charged	run:battery
+what's the battery level	run:battery
+show my battery	run:battery
+battery please	run:battery
+can you check the battery	run:battery
+how much charge is left	run:battery
+my battery	run:battery
+batery level	run:battery
+what is my batery	run:battery
+battry level	run:battery
+how much batery do i have	run:battery
+check batery	run:battery
+what tim is it	soft:time
+whats the tme	soft:time
+batery	soft:battery
+open camera	run:open_app:app=camera
+Open Camera	run:open_app:app=camera
+open the camera	run:open_app:app=camera
+open the camera app	run:open_app:app=camera
+launch camera	run:open_app:app=camera
+start camera	run:open_app:app=camera
+can you open camera	run:open_app:app=camera
+please open camera	run:open_app:app=camera
+open camera please	run:open_app:app=camera
+hey dochai open camera	run:open_app:app=camera
+open camera for me	run:open_app:app=camera
+go to camera	run:open_app:app=camera
+switch to camera	run:open_app:app=camera
+run camera	run:open_app:app=camera
+bring up camera	run:open_app:app=camera
+fire up camera	run:open_app:app=camera
+take me to camera	run:open_app:app=camera
+open up camera	run:open_app:app=camera
+OPEN CAMERA!!!	run:open_app:app=camera
+could you open the camera app please	run:open_app:app=camera
+open settings	run:open_app:app=settings
+launch settings	run:open_app:app=settings
+open the settings app	run:open_app:app=settings
+go to settings	run:open_app:app=settings
+open calculator	run:open_app:app=calculator
+launch the calculator	run:open_app:app=calculator
+start calculator	run:open_app:app=calculator
+open calc	run:open_app:app=calc
+open youtube	run:open_app:app=youtube
+launch YouTube	run:open_app:app=youtube
+start youtube please	run:open_app:app=youtube
+open you tube	run:open_app:app=you tube
+open whatsapp	run:open_app:app=whatsapp
+open WhatsApp	run:open_app:app=whatsapp
+launch whatsapp	run:open_app:app=whatsapp
+open play store	run:open_app:app=play store
+open the play store	run:open_app:app=play store
+open google maps	run:open_app:app=google maps
+launch google maps	run:open_app:app=google maps
+open cam	run:open_app:app=cam
+open camra	run:open_app:app=camra
+opn camra	run:open_app:app=camra
+launch camra	run:open_app:app=camra
+opn camera	run:open_app:app=camera
+opem camera	run:open_app:app=camera
+oppen camera	run:open_app:app=camera
+open contacts	run:open_app:app=contacts
+open my contacts	run:open_app:app=contacts
+open gallery	run:open_app:app=gallery
+open the gallery	run:open_app:app=gallery
+open wi-fi analyzer	run:open_app:app=wi fi analyzer
+open wifi analyzer	run:open_app:app=wifi analyzer
+open nonexistentapp	run:open_app:app=nonexistentapp
+open it again	run:open_again
+open that again	run:open_again
+open it	run:open_again
+launch it again	run:open_again
+open the same app again	run:open_again
+again	run:open_again
+open dochai settings	run:open_own_settings
+Open Dochai settings	run:open_own_settings
+dochai settings	run:open_own_settings
+show dochai settings	run:open_own_settings
+open the dochai settings	run:open_own_settings
+go to dochai settings	run:open_own_settings
+open settings in dochai	run:open_own_settings
+open dochai preferences	run:open_own_settings
+commands	run:show_commands
+show commands	run:show_commands
+show all commands	run:show_commands
+list commands	run:show_commands
+what are your commands	run:show_commands
+open commands	run:show_commands
+hello	run:greeting
+hi	run:greeting
+hey	run:greeting
+hello there	run:greeting
+good morning	run:greeting
+good evening	run:greeting
+good afternoon	run:greeting
+hi dochai	run:greeting
+hey dochai	run:greeting
+dochai	run:greeting
+hello dochai	run:greeting
+Hello!	run:greeting
+hiya	run:greeting
+howdy	run:greeting
+good morning dochai	run:greeting
+yo	run:greeting
+thanks	run:thanks
+thank you	run:thanks
+thanks a lot	run:thanks
+thank you very much	run:thanks
+thanks dochai	run:thanks
+cheers	run:thanks
+much appreciated	run:thanks
+ok thanks	run:thanks
+thx	run:thanks
+thank you so much	run:thanks
+how are you	run:how_are_you
+how are you doing	run:how_are_you
+how are you today	run:how_are_you
+how is it going	run:how_are_you
+what's up	run:how_are_you
+help	run:help
+help me	run:help
+what can you do	run:help
+what can you help with	run:help
+what are your capabilities	run:help
+what can I ask	run:help
+how do I use this	run:help
+how does this work	run:help
+i need help	run:help
+what do you do	run:help
+who are you	run:help
+clear chat	run:clear_chat
+clear the chat	run:clear_chat
+clear conversation	run:clear_chat
+new chat	run:clear_chat
+start over	run:clear_chat
+start a new conversation	run:clear_chat
+repeat that	run:repeat_last
+say that again	run:repeat_last
+what did you say	run:repeat_last
+can you repeat that	run:repeat_last
+come again	run:repeat_last
+repeat	run:repeat_last
+cancel	run:cancel
+never mind	run:cancel
+nevermind	run:cancel
+forget it	run:cancel
+cancel that	run:cancel
+stop	run:cancel
+yes	run:affirm
+yeah	run:affirm
+yep	run:affirm
+sure	run:affirm
+go ahead	run:affirm
+do it	run:affirm
+yes please	run:affirm
+no	run:deny
+nope	run:deny
+nah	run:deny
+not now	run:deny
+no thanks	run:deny
+what's the weather	run:needs_internet:kind=weather
+what is the weather like	run:needs_internet:kind=weather
+weather	run:needs_internet:kind=weather
+weather today	run:needs_internet:kind=weather
+what's the weather like today	run:needs_internet:kind=weather
+will it rain tomorrow	run:needs_internet:kind=weather
+is it going to rain	run:needs_internet:kind=weather
+how hot is it	run:needs_internet:kind=weather
+how cold is it outside	run:needs_internet:kind=weather
+what's the forecast	run:needs_internet:kind=weather
+do i need an umbrella	run:needs_internet:kind=weather
+weather forecast	run:needs_internet:kind=weather
+is it sunny	run:needs_internet:kind=weather
+what's the weather in paris	run:needs_internet:kind=weather:place=paris
+weather in paris	run:needs_internet:kind=weather:place=paris
+what's the news	run:needs_internet:kind=news
+latest news	run:needs_internet:kind=news
+any news	run:needs_internet:kind=news
+headlines	run:needs_internet:kind=news
+what is happening in the world	run:needs_internet:kind=news
+search for cats	run:needs_internet:kind=search:topic=cats
+google cats	run:needs_internet:kind=search:topic=cats
+look up cats	run:needs_internet:kind=search:topic=cats
+search cats	run:needs_internet:kind=search:topic=cats
+who is the president of france	run:needs_internet:kind=search
+who is albert einstein	run:needs_internet:kind=search
+what is photosynthesis	run:needs_internet:kind=search
+what is the capital of japan	run:needs_internet:kind=search
+how tall is mount everest	run:needs_internet:kind=search
+define serendipity	run:needs_internet:kind=search
+tell me about the moon	run:needs_internet:kind=search
+how is the traffic	run:needs_internet:kind=traffic
+what's the traffic like	run:needs_internet:kind=traffic
+traffic	run:needs_internet:kind=traffic
+what time is it in tokyo	run:needs_internet:kind=world_time:place=tokyo
+time in tokyo	run:needs_internet:kind=world_time:place=tokyo
+stock price	run:needs_internet:kind=stocks
+bitcoin price	run:needs_internet:kind=stocks
+price of tesla	run:needs_internet:kind=stocks
+how do i get to the airport	run:needs_internet:kind=generic
+directions to the station	run:needs_internet:kind=generic
+translate hello	run:needs_internet:kind=generic
+navigate to work	run:needs_internet:kind=generic
+what time does the movie start	nonrun
+asdfghjkl	nonrun
+purple monkey dishwasher	nonrun
+banana	nonrun
+tell me a joke	nonrun
+sing me a song	nonrun
+set an alarm for 7	nonrun
+remind me to call mum	nonrun
+call mum	nonrun
+text mum i am on my way	nonrun
+turn on the flashlight	nonrun
+turn up the volume	nonrun
+what is the time of the meeting	nonrun
+date night ideas	nonrun
+battery acid	nonrun
+the time machine	nonrun
+i need a battery for my camera	nonrun
+xyzzy	nonrun
+hmm	nonrun
+read my messages	nonrun
+play some music	nonrun
+delete all my files	nonrun
+format the phone	nonrun
+send money to bob	nonrun
+turn off the phone	nonrun
+install an app	nonrun
+uninstall camera	nonrun
+make me a sandwich	nonrun
+good night	nonrun
+bye	nonrun
+goodbye	nonrun
+see you later	nonrun
+where am i	nonrun
+take a photo	nonrun
+record a video	nonrun
+unlock the door	nonrun
+buy milk	nonrun
+add rice to my shopping listwake me up at six	nonrun
