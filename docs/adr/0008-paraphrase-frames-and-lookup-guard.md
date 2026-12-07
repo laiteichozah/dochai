@@ -34,3 +34,15 @@ All words live in `locales/en.json`. A Mara locale adds its own frames, wrappers
 - Measured on a fresh, frozen held-out set (round 2, 149 utterances, written before the pass and run once after it): 87.9% strict,
   6 wrong actions, of which 1 had a side effect (it opened the intended app with a mis-extracted name). Details in
   `docs/MILESTONE_PHASE1.md`. The same assistant wrote the grammar and both held-out sets, so this is an optimistic bound.
+
+## Addendum (2026-12-07, after the round-2 measurement)
+- **Launch particles.** "start spotify up" extracted the app name "spotify up". The open-app patterns in `en.json` now allow a trailing
+  `[up|on]` after the app name, so the name is "spotify". This is grammar data, not Kotlin. ("now" and "please" were already trailing
+  fillers.)
+- **Acknowledgements.** A new hidden intent `acknowledge` ("ok", "okay", "alright", "got it", "thanks ok", ...) replies with a short
+  acknowledgement from `en.json` instead of "Nothing is waiting for an answer". Its registry entry says
+  `"answersConfirmationAs": "affirm"`, so while a yes/no confirmation is pending, "ok" still confirms. The engine reads that field; it has
+  no list of words. "ok", "okay" and "alright" moved from the yes intent's aliases to this intent.
+- Both fixes came from round-2 held-out misses, so round 2 is now tuning data (`en-seen-heldout2.tsv`, remaining misses marked
+  `known:`). There is no current held-out set until a new one is written, preferably by someone other than the grammar's author.
+

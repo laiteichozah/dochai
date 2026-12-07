@@ -1104,10 +1104,10 @@
       ],
       "patterns": [
         {
-          "pattern": "(open|launch|start|run|load|fire up|bring up|switch to|go to|take me to) [up] [the] [my] {app} [app]"
+          "pattern": "(open|launch|start|run|load|fire up|bring up|switch to|go to|take me to) [up] [the] [my] {app} [app] [up|on]"
         },
         {
-          "pattern": "pull up [the] [my] {app} [app]"
+          "pattern": "pull up [the] [my] {app} [app] [up|on]"
         }
       ],
       "examples": [
@@ -1377,8 +1377,6 @@
         "yep",
         "yup",
         "sure",
-        "ok",
-        "okay",
         "do it",
         "go ahead",
         "confirm",
@@ -1390,8 +1388,7 @@
         "of course",
         "yes please",
         "affirmative",
-        "go on",
-        "alright"
+        "go on"
       ],
       "examples": [
         "Yes"
@@ -1485,6 +1482,36 @@
           ]
         }
       ]
+    },
+    "acknowledge": {
+      "aliases": [
+        "ok",
+        "okay",
+        "alright",
+        "all right",
+        "got it",
+        "cool",
+        "fine",
+        "noted",
+        "understood",
+        "ok cool",
+        "okay cool",
+        "ok then",
+        "okay then",
+        "thanks ok",
+        "thank you ok",
+        "alright then"
+      ],
+      "examples": [
+        "Okay"
+      ],
+      "responses": {
+        "reply": [
+          "Okay.",
+          "Alright.",
+          "Okay. I'm here if you need anything."
+        ]
+      }
     },
     "needs_internet": {
       "patterns": [

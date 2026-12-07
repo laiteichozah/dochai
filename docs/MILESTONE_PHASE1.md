@@ -56,6 +56,8 @@ Driven over adb with screenshots. Only the items below were seen working.
 | Battery, date and time shown once | Each answer is one card with no bubble repeating it; TalkBack description is the sentence ("Dochai said: Battery is full, at 100%."); the date card reads "Tuesday / 8 December 2026" without repeating the weekday |
 | Long-press on an answer card | Copy, Share and Delete menu appears (copying itself not checked) |
 | Enter in the composer | Hardware Enter (adb key event) sends; the software keyboard's Send key sends; Shift+Enter inserts a newline, and the two-line draft sends as one message |
+| "okay" with nothing pending | Reply "Okay." (not "Nothing is waiting for an answer"). "ok" confirming a pending yes/no was checked by `EngineDialogTest` only, not on the phone |
+| "start spotify up" | Spotify opened (`com.spotify.music` in the foreground); the reply named "Spotify". A first attempt reached the app as "bstart Spotify up" because of a stray keyboard character and also opened Spotify |
 
 **Found and fixed on device:** the first install crashed at launch with `PatternSyntaxException` on `\{[a-z_]+}` in `ResponseComposer`. Android's regex engine rejects a bare `}` that the JVM accepts, so no JVM test could catch it. Fixed by escaping the brace; `RegexPortabilityTest` now scans the engine's regex literals (it fails on the old code, passes on the fix).
 
@@ -80,7 +82,7 @@ What the misses show (a diagnosis, not a fix; nothing was tuned):
 These 219 rows were then used to widen the grammar (ADR-0008) and moved to `corpus/en-seen-heldout1.tsv` as tuning data. Round 1's
 59.8% no longer describes the engine, and round 2 is not directly comparable to it (different utterances).
 
-## HELD-OUT ACCURACY, ROUND 2 (measured 2026-12-07, command: `./gradlew :core:domain:test`, report in `core/domain/build/reports/corpus/heldout-accuracy.txt`)
+## HELD-OUT ACCURACY, ROUND 2 (now tuning data: two of its misses were fixed on request afterwards; measured 2026-12-07, command: `./gradlew :core:domain:test`, report in `core/domain/build/reports/corpus/heldout-accuracy.txt`)
 
 How it was made: 168 phrases written before the widening pass, without opening the locale file or the matcher, then kept outside the
 repo (sha256 `9b92768b…1432`) and run once after the pass. At unsealing, 19 rows normalized to rows already in the tuning corpus and
@@ -112,6 +114,11 @@ Misses worth fixing in a later pass (not tuned now): "what time have we got", "w
 today", "what day does christmas fall on", "tell me what day it'll be in 4 days", "what's it like outside", "how did the match go last
 night", "what can you actually do", "show me the list of commands", "start a fresh chat" (asked between clear_chat and open_app).
 Fixing them means moving this set to tuning data and writing round 3 first.
+
+**Status after the next commit:** "start spotify up" and "okay" were fixed on request (ADR-0008 addendum), so round 2 was moved to
+`corpus/en-seen-heldout2.tsv` as tuning data, with its 16 remaining misses kept as `known:` rows. 87.9% no longer describes the engine.
+**There is no current held-out measurement.** The next set should be written by the project owner, not by the grammar's author; no
+further held-out accuracy will be reported until it exists.
 
 ## NOT VERIFIED
 

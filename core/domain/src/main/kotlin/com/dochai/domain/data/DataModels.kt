@@ -18,6 +18,11 @@ data class IntentDefinition(
     /** Hidden intents are internal (yes/no, cancel) and never offered as suggestions or catalog entries. */
     val hidden: Boolean = false,
     val phase: Int = 1,
+    /**
+     * While a yes/no confirmation is pending, this intent counts as that answer ("ok" confirms). Without a pending confirmation the intent
+     * runs its own handler ("ok" alone gets a small acknowledgement, not "nothing is waiting for an answer").
+     */
+    val answersConfirmationAs: String? = null,
 )
 
 @Serializable

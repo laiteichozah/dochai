@@ -335,3 +335,15 @@ record a video	nonrun
 unlock the door	nonrun
 buy milk	nonrun
 add rice to my shopping listwake me up at six	nonrun
+# Added 2026-12-07 with the acknowledge intent and launch-verb particles (tuning rows; the held-out set is untouched).
+start spotify up	run:open_app:app=spotify
+open chrome up	run:open_app:app=chrome
+pull up maps	run:open_app:app=maps
+launch the camera app up	run:open_app:app=camera
+okay	run:acknowledge
+ok	run:acknowledge
+alright	run:acknowledge
+got it	run:acknowledge
+thanks ok	run:acknowledge
+cool	run:acknowledge
+okay then	run:acknowledge

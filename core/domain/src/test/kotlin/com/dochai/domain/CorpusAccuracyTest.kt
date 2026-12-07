@@ -15,7 +15,7 @@ class CorpusAccuracyTest {
 
     companion object {
         /** Everything the grammar has been tuned against. A held-out row moves here once it has been measured and seen. */
-        val TUNING_FILES = listOf("corpus/en-phase1.tsv", "corpus/en-seen-heldout1.tsv")
+        val TUNING_FILES = listOf("corpus/en-phase1.tsv", "corpus/en-seen-heldout1.tsv", "corpus/en-seen-heldout2.tsv")
     }
 
     @Test

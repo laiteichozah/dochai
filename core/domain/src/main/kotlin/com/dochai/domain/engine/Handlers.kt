@@ -115,6 +115,7 @@ class Phase1Handlers(
         "cancel" to IntentHandler { cancel(it) },
         "affirm" to IntentHandler { nothingPending(it) },
         "deny" to IntentHandler { nothingPending(it) },
+        "acknowledge" to simple("acknowledge"),
         "needs_internet" to IntentHandler { needsInternet(it) },
     )
 

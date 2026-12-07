@@ -1,3 +1,7 @@
+# SEEN: round-2 held-out set, now part of the TUNING corpus. Measured once on 2026-12-07 (87.9% strict, see docs/MILESTONE_PHASE1.md).
+# It stopped being a measurement when two of its misses ("start spotify up", "okay") were fixed on request in the next commit.
+# Rows that still fail are marked known:<intent> (known:nonrun = must not act): reported, never silently dropped.
+# Relabelled: "okay" was nonrun; a bare acknowledgement now gets a small reply (acknowledge intent), by the user's decision.
 # Dochai English HELD-OUT set, round 2. Same format as en-phase1.tsv.
 # Written BEFORE the grammar-widening pass, without opening the locale file or the matcher, as phrases a person says to a phone.
 # Frozen: sealed outside the repo until the pass was finished, run once, never tuned against. Round 1 (219 rows) is now in the tuning corpus.
@@ -5,28 +9,28 @@
 # rows already in the tuning corpus; they were removed mechanically, unreworded, before any result was seen. 149 rows are measured.
 # Limitation: written by the same assistant that wrote the grammar, who had seen round-1 misses. Optimistic bound, not a user study.
 # time
-what time have we got	run:time
+what time have we got	known:time
 time check	run:time
 what time is it right now on my phone	run:time
 i need to know what time it is	run:time
-is it past noon yet, what time is it	run:time
+is it past noon yet, what time is it	known:time
 what's the time mate	run:time
-whats the time rn	run:time
+whats the time rn	known:time
 whta is the time	soft:time
 what time is it exactly	run:time
 # date
-what date are we on	run:date
+what date are we on	known:date
 tell me the date today	run:date
 which day is it	run:date
-is it monday today	run:date
+is it monday today	known:date
 what day is it the day after tomorrow	run:date:when=day after tomorrow
 what's the date next tuesday	run:date:when=next tuesday
 what date is it in a week	run:date
 what day was it yesterday	run:date:when=yesterday
 date today please	run:date
 whats the date on thursday	run:date:when=thursday
-what day does christmas fall on	run:date
-tell me what day it'll be in 4 days	run:date:when=in 4 days
+what day does christmas fall on	known:date
+tell me what day it'll be in 4 days	known:date
 what's the dat today	soft:date
 what month is it	run:date
 # battery
@@ -70,7 +74,7 @@ cheers dochai	run:thanks
 thank you dochai	run:thanks
 thanks for that	run:thanks
 # help / commands
-what can you actually do	run:help
+what can you actually do	known:help
 what do you know how to do	run:help
 what are you capable of	run:help
 help me out	run:help
@@ -79,7 +83,7 @@ what can i say to you	run:help
 how do i talk to you	run:help
 what kind of things can you do	run:help
 what can i ask you to do	run:help
-show me the list of commands	run:show_commands
+show me the list of commands	known:show_commands
 what commands can i use	run:show_commands
 commands list	run:show_commands
 see all commands	run:show_commands
@@ -96,7 +100,7 @@ open that one again	run:open_again
 launch the same app again	run:open_again
 do that again	run:open_again
 clear the screen	run:clear_chat
-start a fresh chat	run:clear_chat
+start a fresh chat	known:clear_chat
 erase this conversation	run:clear_chat
 clean the chat	run:clear_chat
 no cancel that	run:cancel
@@ -111,7 +115,7 @@ not really	run:deny
 no i don't	run:deny
 don't	run:deny
 # needs internet
-what's it like outside	run:needs_internet:kind=weather
+what's it like outside	known:needs_internet
 is it raining	run:needs_internet:kind=weather
 what's the weather going to be tomorrow	run:needs_internet:kind=weather
 weather in new york	run:needs_internet:kind=weather:place=new york
@@ -120,7 +124,7 @@ what's the temperature right now	run:needs_internet:kind=weather
 tell me the news	run:needs_internet:kind=news
 what's going on in the world today	run:needs_internet:kind=news
 any breaking news	run:needs_internet:kind=news
-how did the match go last night	run:needs_internet
+how did the match go last night	known:needs_internet
 who won the game yesterday	run:needs_internet
 what's the score of the cricket match	run:needs_internet
 how much is apple stock	run:needs_internet:kind=stocks
@@ -132,8 +136,8 @@ what does serendipity mean	run:needs_internet
 how's the traffic on my way home	run:needs_internet:kind=traffic
 look up flights to rome	run:needs_internet
 # must NOT act (nothing in Phase 1 does these; or noise)
-what's the point of all this	nonrun
-what is love	nonrun
+what's the point of all this	known:nonrun
+what is love	known:nonrun
 what's 18 plus 27	nonrun
 what's 15 percent of 80	nonrun
 how many km is a mile	nonrun
@@ -149,10 +153,10 @@ play some jazz	nonrun
 take a selfie	nonrun
 add eggs to my shopping list	nonrun
 remind me to water the plants	nonrun
-navigate to the nearest petrol station	nonrun
+navigate to the nearest petrol station	known:nonrun
 turn on wifi	nonrun
 turn off bluetooth	nonrun
-what is the capital of the moon	nonrun
+what is the capital of the moon	known:nonrun
 my time is valuable	nonrun
 the date was lovely	nonrun
 battery low warning sound	nonrun
@@ -160,5 +164,5 @@ the camera on this phone is bad	nonrun
 blah blah blah	nonrun
 qwertyuiop	nonrun
 mmm	nonrun
-okay	nonrun
+okay	run:acknowledge
 i like turtles	nonrun

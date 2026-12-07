@@ -116,7 +116,7 @@ class DefaultCommandEngine(
 
         when (pending) {
             is Pending.Confirmation -> {
-                val answer = top?.takeIf { strong }?.intent?.id
+                val answer = top?.takeIf { strong }?.intent?.let { it.definition.answersConfirmationAs ?: it.id }
                 if (answer == "affirm" || answer == "deny" || answer == "cancel") {
                     return confirmationAnswer(answer == "affirm", pending, ctx, env)
                 }

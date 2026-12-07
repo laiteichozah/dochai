@@ -23,7 +23,8 @@ object Corpus {
             .map { line ->
                 val (utterance, expect) = line.split('\t').also { require(it.size == 2) { "Bad corpus line: $line" } }
                 if (expect.startsWith("known:")) {
-                    CorpusEntry(utterance, expect.removePrefix("known:"), emptyMap(), known = true)
+                    val target = expect.removePrefix("known:")
+                    CorpusEntry(utterance, target.takeIf { it != "nonrun" }, emptyMap(), known = true)
                 } else if (expect.startsWith("soft:")) {
                     CorpusEntry(utterance, expect.removePrefix("soft:"), emptyMap(), soft = true)
                 } else if (expect == "nonrun") {

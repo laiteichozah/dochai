@@ -10,6 +10,11 @@
 - `FrameAndGuardTest`; corpus `known:` marker for documented misses.
 
 ### Changed
+- "ok", "okay", "alright", "got it" with nothing pending get a short acknowledgement instead of "Nothing is waiting for an answer"; they
+  still confirm a pending yes/no question (new hidden `acknowledge` intent, ADR-0008 addendum).
+- "start spotify up": a trailing "up"/"on" after the app name is no longer part of the name.
+- Round-2 held-out rows moved into the tuning corpus (`en-seen-heldout2.tsv`) after two of their misses were fixed; 16 remaining misses
+  are `known:` rows. No held-out set is current until a new one is written.
 - A single typo in a core word of a read-only command now runs it instead of asking "did you mean…?".
 - Round-1 held-out rows moved into the tuning corpus (`en-seen-heldout1.tsv`); a new round-2 held-out set replaces them.
 - Relabelled: "what's the meaning of life" now expects the needs-internet reply (a knowledge topic).

@@ -363,6 +363,26 @@ class EngineDialogTest {
     }
 
     @Test
+    fun `a bare acknowledgement with nothing pending gets a small acknowledgement`() = runTest {
+        val s = Session()
+        val acks = setOf("Okay.", "Alright.", "Okay. I'm here if you need anything.")
+        listOf("okay", "ok", "alright", "thanks ok", "got it").forEach { text ->
+            val r = s.say(text)
+            assertTrue(r.text in acks, "'$text' got '${r.text}'")
+            assertNull(r.uiAction)
+        }
+    }
+
+    @Test
+    fun `ok still confirms when a confirmation is pending`() = runTest {
+        val s = Session(env = EngineEnvironment(historySaved = false))
+        s.say("clear chat")
+        assertIs<Pending.Confirmation>(s.ctx.pending)
+        assertEquals(UiAction.ClearChat(true), s.say("okay").uiAction)
+        assertNull(s.ctx.pending)
+    }
+
+    @Test
     fun `pending confirmations expire`() = runTest {
         val s = Session(env = EngineEnvironment(historySaved = false))
         s.say("clear chat")

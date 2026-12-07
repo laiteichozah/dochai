@@ -22,6 +22,7 @@
     { "id": "cancel", "risk": "READ_ONLY", "hidden": true },
     { "id": "affirm", "risk": "READ_ONLY", "hidden": true },
     { "id": "deny", "risk": "READ_ONLY", "hidden": true },
+    { "id": "acknowledge", "risk": "READ_ONLY", "hidden": true, "answersConfirmationAs": "affirm" },
     {
       "id": "needs_internet", "risk": "READ_ONLY", "hidden": true,
       "slots": [
