@@ -24,6 +24,12 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -32,7 +38,8 @@ import com.dochai.designsystem.R
 import com.dochai.designsystem.theme.Spacing
 
 /**
- * Multiline field with a send button that is enabled only with content. IME-aware: the caller pins it above the
+ * Multiline field with a send button that is enabled only with content. Enter sends; Shift+Enter inserts a newline (hardware keyboards).
+ * Software keyboards show a Send action key, which sends; a multiline draft can still be pasted or typed with Shift+Enter. IME-aware: the caller pins it above the
  * keyboard with imePadding. The 56dp mic joins it in Phase 4; nothing is shown for a feature that does not exist.
  */
 @Composable
@@ -54,7 +61,20 @@ fun Composer(
             TextField(
                 value = value,
                 onValueChange = onValueChange,
-                modifier = Modifier.weight(1f).heightIn(min = Spacing.micButton),
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = Spacing.micButton)
+                    .onPreviewKeyEvent { event ->
+                        val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
+                        when {
+                            !enter || event.isShiftPressed -> false // Shift+Enter falls through and inserts a newline
+                            event.type == KeyEventType.KeyDown -> {
+                                if (canSend) onSend()
+                                true
+                            }
+                            else -> true // swallow the matching KeyUp so no stray newline is typed
+                        }
+                    },
                 placeholder = { Text(hint) },
                 maxLines = 5,
                 enabled = enabled,

@@ -51,6 +51,11 @@ Driven over adb with screenshots. Only the items below were seen working.
 | "battery" | Real read: 93%, charging, ETA, card with ring |
 | "what's the date tomorrow" | "Tomorrow is Tuesday, 8 December 2026" (correct for the device date) |
 | "open calculator" | Ambiguity question with choice chips (the phone has three calculator apps) |
+| App-choice chips with a shared label (UI fix, later the same day) | The two "Calculator" chips show `com.google.android.calculator` and `com.sec.android.app.popupcalculator` as a second line; "Calculator 2" shows none |
+| Tapping a choice chip | Tapping the Samsung "Calculator" chip opened `com.sec.android.app.popupcalculator` (window focus checked) |
+| Battery, date and time shown once | Each answer is one card with no bubble repeating it; TalkBack description is the sentence ("Dochai said: Battery is full, at 100%."); the date card reads "Tuesday / 8 December 2026" without repeating the weekday |
+| Long-press on an answer card | Copy, Share and Delete menu appears (copying itself not checked) |
+| Enter in the composer | Hardware Enter (adb key event) sends; the software keyboard's Send key sends; Shift+Enter inserts a newline, and the two-line draft sends as one message |
 
 **Found and fixed on device:** the first install crashed at launch with `PatternSyntaxException` on `\{[a-z_]+}` in `ResponseComposer`. Android's regex engine rejects a bare `}` that the JVM accepts, so no JVM test could catch it. Fixed by escaping the brace; `RegexPortabilityTest` now scans the engine's regex literals (it fails on the old code, passes on the fix).
 
@@ -110,7 +115,7 @@ Fixing them means moving this set to tuning data and writing round 3 first.
 
 ## NOT VERIFIED
 
-- **Still not verified on a device:** tapping a choice chip and the app actually launching, the share sheet, Settings, History, Commands, About and Diagnostics screens, rotation, tablet/foldable layout, light theme, dynamic color, haptics, the splash on cold start timing, and any API level other than 37. Only one phone was used; no emulator exists on this machine.
+- **Still not verified on a device:** the share sheet, copying to the clipboard, Settings, History, Commands, About and Diagnostics screens, rotation, tablet/foldable layout, light theme, dynamic color, haptics, the splash on cold start timing, and any API level other than 37. Only one phone was used; no emulator exists on this machine.
 - **The minified release build was not executed.** The bundle builds and contains the data files, but whether R8 breaks JSON loading, Room or Hilt at runtime is unknown. Smoke-test a release build before shipping.
 - **Accessibility** — semantics and 48 dp targets were designed in and a few are asserted in UI tests, but no TalkBack, Switch Access, 200% font scale, RTL or color-contrast check was done. No screenshots were produced; no screenshot tests exist (they need Robolectric's native runtime, see KNOWN ISSUES).
 - **Real-world understanding accuracy.** The corpus is a regression suite the grammar was tuned on. Its 100% is not a prediction. A held-out set is needed.
@@ -132,9 +137,7 @@ Fixing them means moving this set to tuning data and writing round 3 first.
 7. The Commands screen lists up to four examples per command, taken from the locale file in file order.
 8. Dochai's own license is not chosen.
 9. Only English exists. No Mara data was written, and no Mara speech or text capability is claimed anywhere; the normalizer test only proves diacritics (`â`, `ô`) and NFC are preserved.
-10. App-choice chips can look identical. With three installed apps labelled "Calculator", "Calculator" and "Calculator 2", the first two chips cannot be told apart. They need a disambiguator.
-11. Result cards for battery and date show the same sentence twice (a bubble and the card). The Decisions section says cards that carry their own sentence are shown once; check whether battery/date/time cards should follow that rule.
-12. The Enter key in the composer inserts a newline instead of sending; sending needs the send button. Check whether that is intended.
+(10–12, the three issues from the first device run, were fixed and seen working on the phone on 2026-12-07; see VERIFIED ON DEVICE.)
 13. The first full `check` after a clean Robolectric cache can fail with "Failed to fetch maven artifact android-all-instrumented" when the 207 MB jar downloads under parallel tests. A rerun with the jar cached passed.
 14. Kotlin incremental compilation on this Windows machine repeatedly lost track of classes from another module or file ("Unresolved
     reference" for classes that exist, or a missing `shrunk-classpath-snapshot.bin`). Cleaning the affected module fixes it each time.
@@ -145,6 +148,9 @@ Fixing them means moving this set to tuning data and writing round 3 first.
 - Target SDK 37, compile SDK 37.1 (Compose requirement), min SDK 26, JDK 21 toolchain — ADR-0001.
 - Hilt, type-safe Navigation Compose, module split, no generative AI, no WorkManager in Phase 1, engine thresholds — ADR-0002…0007.
 - Cards that carry their own sentence (clarification, confirmation, help, offline limit, error) are shown once, as the card, rather than as a bubble plus a duplicate card.
+- Answer cards that state the whole answer (time, date, battery) also replace the bubble, but keep the bubble's Copy / Share / Delete (long-press and TalkBack actions) and the follow-up chips; TalkBack reads the reply sentence. App-launch cards keep their bubble, because the sentence can carry a failure reason the card does not show.
+- App choices that share a label show the package name as a second line (text, not color). Unique labels show no second line.
+- Composer: Enter sends, Shift+Enter inserts a newline, the software keyboard shows Send.
 - Only the newest assistant message can be answered; older choice cards stay visible but disabled.
 - Opening a conversation from History, or tapping a Commands example, opens a fresh Assistant entry with that argument.
 - Release builds are unsigned; the build never needs or stores a key.

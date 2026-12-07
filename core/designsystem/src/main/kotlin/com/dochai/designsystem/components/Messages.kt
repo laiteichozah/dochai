@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
@@ -124,5 +125,49 @@ fun MessageBubble(
             }
         }
         below?.invoke()
+    }
+}
+
+/**
+ * An assistant message shown as its result card instead of a bubble plus a card repeating the same sentence. [text] is the reply's
+ * sentence: TalkBack reads it, and Copy / Share use it, exactly as for a bubble. Long-press and the TalkBack actions menu offer the
+ * same Copy / Share / Delete.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun CardMessage(
+    text: String,
+    modifier: Modifier = Modifier,
+    onCopy: (() -> Unit)? = null,
+    onShare: (() -> Unit)? = null,
+    onDelete: (() -> Unit)? = null,
+    card: @Composable () -> Unit,
+) {
+    var menuOpen by remember { mutableStateOf(false) }
+    val who = stringResource(R.string.ds_message_assistant)
+    val copy = stringResource(R.string.ds_action_copy)
+    val share = stringResource(R.string.ds_action_share)
+    val delete = stringResource(R.string.ds_action_delete)
+    val actions = buildList {
+        onCopy?.let { add(CustomAccessibilityAction(copy) { it(); true }) }
+        onShare?.let { add(CustomAccessibilityAction(share) { it(); true }) }
+        onDelete?.let { add(CustomAccessibilityAction(delete) { it(); true }) }
+    }
+    Box(
+        modifier
+            .fillMaxWidth()
+            .padding(vertical = Spacing.xxs)
+            .clearAndSetSemantics {
+                contentDescription = "$who: $text"
+                customActions = actions
+            }
+            .then(if (actions.isNotEmpty()) Modifier.combinedClickable(onClick = {}, onLongClick = { menuOpen = true }) else Modifier),
+    ) {
+        card()
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            onCopy?.let { DropdownMenuItem(text = { Text(copy) }, onClick = { menuOpen = false; it() }) }
+            onShare?.let { DropdownMenuItem(text = { Text(share) }, onClick = { menuOpen = false; it() }) }
+            onDelete?.let { DropdownMenuItem(text = { Text(delete) }, onClick = { menuOpen = false; it() }) }
+        }
     }
 }

@@ -446,6 +446,12 @@ class EngineDialogTest {
     }
 
     @Test
+    fun `the date card does not repeat its weekday`() = runTest {
+        val card = assertIs<ResultCard.Date>(Session().say("what's the date tomorrow").card)
+        assertTrue(card.weekday !in card.display, "weekday '${card.weekday}' repeated in '${card.display}'")
+    }
+
+    @Test
     fun `a near miss asks did you mean with a runnable choice`() = runTest {
         val s = Session()
         // "batery" (one typo in a frame core word) now runs outright, which is safe for a read-only command. A typo in a word that is

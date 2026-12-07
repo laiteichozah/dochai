@@ -46,6 +46,7 @@ import com.dochai.designsystem.components.Composer
 import com.dochai.designsystem.components.DochaiTopBar
 import com.dochai.designsystem.components.GreetingHeader
 import com.dochai.designsystem.components.LoadingState
+import com.dochai.designsystem.components.CardMessage
 import com.dochai.designsystem.components.MessageBubble
 import com.dochai.designsystem.components.ReadinessKind
 import com.dochai.designsystem.components.SuggestionChipsRow
@@ -254,6 +255,10 @@ private fun MessageItem(
         )
         message.role == MessageRole.ASSISTANT && card.carriesOwnText() && card != null ->
             ReplyCard(card, active, onChoice, onConfirm)
+        message.role == MessageRole.ASSISTANT && card.replacesBubble() && card != null ->
+            CardMessage(text = message.text, onCopy = onCopy, onShare = onShare, onDelete = onDelete) {
+                ReplyCard(card, active, onChoice, onConfirm)
+            }
         else -> MessageBubble(
             text = message.text,
             role = if (message.role == MessageRole.USER) BubbleRole.USER else BubbleRole.ASSISTANT,

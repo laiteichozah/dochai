@@ -155,7 +155,11 @@ fun AppLaunchCard(label: String, statusText: String, failed: Boolean, modifier: 
     }
 }
 
-/** Choice chips for "which one?" and "did you mean?". [enabled] is false once the user has moved on. */
+/**
+ * Choice chips for "which one?" and "did you mean?". [enabled] is false once the user has moved on.
+ * [details] gives an optional second line per chip (same index as [choices]) so choices that share a label can be told apart by text,
+ * never by color alone.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ClarificationCard(
@@ -164,12 +168,27 @@ fun ClarificationCard(
     onChoice: (Int) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    details: List<String?> = emptyList(),
 ) {
     ResultCardFrame(modifier, prompt) {
         Text(prompt, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             choices.forEachIndexed { index, label ->
-                AssistChip(onClick = { onChoice(index) }, label = { Text(label) }, enabled = enabled)
+                val detail = details.getOrNull(index)
+                AssistChip(
+                    onClick = { onChoice(index) },
+                    label = {
+                        if (detail == null) {
+                            Text(label)
+                        } else {
+                            Column(Modifier.padding(vertical = Spacing.xxs)) {
+                                Text(label)
+                                Text(detail, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    },
+                    enabled = enabled,
+                )
             }
         }
     }

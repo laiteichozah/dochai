@@ -15,6 +15,10 @@
 - Relabelled: "what's the meaning of life" now expects the needs-internet reply (a knowledge topic).
 
 ### Fixed
+- App-choice chips that share a label ("Calculator", "Calculator") show the package name as a second line.
+- Battery, date and time answers were shown twice (bubble plus card); now once, as the card, keeping Copy / Share / Delete and follow-ups.
+- The date card no longer repeats the weekday ("Tuesday … Tuesday, 8 December").
+- Enter in the composer sends; Shift+Enter inserts a newline.
 - App crashed at launch on Android: an unescaped `}` in a regex that the JVM accepts but Android rejects.
 
 ## 0.1.0 — Phase 1: Offline Foundation (unreleased)

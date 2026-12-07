@@ -26,6 +26,24 @@ fun ResultCard?.carriesOwnText(): Boolean = when (this) {
 }
 
 /**
+ * Result cards that state the whole answer (time, date, battery). The message is shown once, as the card, which keeps the bubble's
+ * Copy / Share / Delete and the follow-up chips. App launch is not included: its sentence can carry a failure reason the card lacks.
+ */
+fun ResultCard?.replacesBubble(): Boolean = this is ResultCard.Time || this is ResultCard.Date || this is ResultCard.Battery
+
+/**
+ * Second line for choices that share a label: two installed apps can both be called "Calculator". The package name tells them apart
+ * in text. Choices with a unique label get no second line.
+ */
+fun List<Choice>.disambiguators(): List<String?> {
+    val counts = groupingBy { it.label }.eachCount()
+    return map { choice ->
+        val app = choice.payload as? com.dochai.domain.model.ChoicePayload.LaunchApp
+        if (app != null && (counts[choice.label] ?: 0) > 1) app.appId else null
+    }
+}
+
+/**
  * Renders a typed [ResultCard]. [active] is true only for the newest assistant message: older choice cards are
  * shown but disabled, so a stale "Which one?" can't be answered out of order.
  */
@@ -47,7 +65,9 @@ fun ReplyCard(
             failed = card.state == LaunchState.FAILED,
             modifier = modifier,
         )
-        is ResultCard.Clarification -> ClarificationCard(card.prompt, card.choices.map { it.label }, { onChoice(card.choices[it]) }, modifier, active)
+        is ResultCard.Clarification -> ClarificationCard(
+            card.prompt, card.choices.map { it.label }, { onChoice(card.choices[it]) }, modifier, active, card.choices.disambiguators(),
+        )
         is ResultCard.Confirmation -> ConfirmationCard(
             summary = card.summary,
             confirmLabel = stringResource(R.string.card_confirm),

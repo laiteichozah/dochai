@@ -166,7 +166,8 @@ class Phase1Handlers(
             else -> "past"
         }
         val args = mapOf("label" to label, "weekday" to weekday, "date" to plain)
-        val card = ResultCard.Date(label, weekday, formatter.date(date, true), date.toString(), relation)
+        // The card shows the weekday on its own line, so its date line uses the locale's no-weekday format (no "Tuesday ... Tuesday").
+        val card = ResultCard.Date(label, weekday, formatter.date(date, false), date.toString(), relation)
         return HandlerResult(factory.reply("date", key, args, card = card), mapOf("date" to date.toString()))
     }
 
