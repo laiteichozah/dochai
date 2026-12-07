@@ -43,6 +43,21 @@ data class LocaleData(
     val stopwords: List<String> = emptyList(),
     val intents: Map<String, IntentLocale>,
     val common: Map<String, List<String>> = emptyMap(),
+    /**
+     * Request-wrapper words shared by every frame ("what", "is", "the", "tell", "me", "please", ...). A frame matches when every word of
+     * the utterance is one of its cores or wrappers. Keep this list to grammar words, never content words.
+     */
+    val frameWrappers: List<String> = emptyList(),
+    /** Stops the catch-all lookup grammar ("what is {topic}") from claiming things that are not lookups. */
+    val lookupGuard: LookupGuard = LookupGuard(),
+)
+
+@Serializable
+data class LookupGuard(
+    /** A topic containing any of these words is not a lookup ("plus", "percent", unit names). */
+    val blockedTokens: List<String> = emptyList(),
+    /** A topic starting with one of these words is about the assistant or the user, not the world ("you", "my"). */
+    val blockedLeadTokens: List<String> = emptyList(),
 )
 
 @Serializable
@@ -136,6 +151,26 @@ data class IntentLocale(
     val examples: List<String> = emptyList(),
     val responses: Map<String, List<String>> = emptyMap(),
     val alternatives: List<String> = emptyList(),
+    /** Paraphrase-tolerant matching: see [FrameData]. */
+    val frames: List<FrameData> = emptyList(),
+)
+
+/**
+ * A "frame" recognises everyday paraphrases without listing each one: the utterance matches when it contains at least one core word
+ * and every other word is a wrapper (this frame's or the locale's shared [LocaleData.frameWrappers]). "give me the time",
+ * "any idea what the time is" and "what time is it at the moment" all reduce to the core "time" plus wrappers.
+ * Anything with a content word outside both sets ("what time does the movie start") does not match.
+ * Cores of at least five letters also match with one typo, at a small confidence discount.
+ */
+@Serializable
+data class FrameData(
+    val cores: List<String>,
+    val wrappers: List<String> = emptyList(),
+    val confidence: Double = 0.9,
+    /** Constant slot values attached when the frame matches (e.g. kind=weather). */
+    val attrs: Map<String, String> = emptyMap(),
+    /** Longer utterances are rambling, not a plain request. */
+    val maxTokens: Int = 9,
 )
 
 @Serializable

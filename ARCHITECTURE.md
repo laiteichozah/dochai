@@ -45,9 +45,11 @@ text ─► Normalizer ─► Interpreter ─► decision ─► policy ─► h
          fillers
 ```
 
-**Matching** (`IntentMatcher`): exact alias = 1.0; a grammar pattern scores its own confidence (default 0.92); a typo-tolerant
-weighted-Dice similarity against aliases and examples is capped at 0.92 × similarity; generic catch-all patterns only count when
-nothing specific reaches 0.60; a misspelled leading verb is corrected against the verbs the grammar knows.
+**Matching** (`IntentMatcher`): exact alias = 1.0; a grammar pattern scores its own confidence (default 0.92); a **frame** (core words plus
+allowed wrapper words, see [ADR-0008](docs/adr/0008-paraphrase-frames-and-lookup-guard.md)) scores its confidence (default 0.90) when every
+word is a core or a wrapper; a typo-tolerant weighted-Dice similarity against aliases and examples is capped at 0.92 × similarity; generic
+catch-all patterns only count when nothing specific reaches 0.60, and only for topics that pass the locale's **lookup guard** (not
+arithmetic, units, or questions about the user or assistant); a misspelled leading verb is corrected against the verbs the grammar knows.
 
 **Decision** ([ADR-0007](docs/adr/0007-engine-thresholds.md)): ≥ 0.85 run · 0.60–0.85 "did you mean…?" · < 0.60 "I didn't catch that" with
 the three closest examples. If the top two candidates are within 0.04 the engine asks instead of guessing.
@@ -67,8 +69,8 @@ makes "open Camera" … "open it again" and "what's the date?" … "and tomorrow
 ## Data files
 
 - `dochai/registry/registry.json` — language-independent: intent ids, risk, slots, confirm mode, hidden, phase.
-- `dochai/locales/en.json` — per intent: title, description, category, aliases, grammar patterns, examples, response variants and
-  spoken forms; plus normalization tables and the date/time lexicon.
+- `dochai/locales/en.json` — per intent: title, description, category, aliases, grammar patterns, frames, examples, response variants
+  and spoken forms; plus normalization tables, the date/time lexicon, shared frame wrappers and the lookup guard.
 
 The pattern DSL is deliberately tiny: `(a|b)` alternatives, `[optional]`, `{slot}`. `DataIntegrityTest` checks that every intent has
 locale data, every pattern compiles, and every example resolves to its own intent.

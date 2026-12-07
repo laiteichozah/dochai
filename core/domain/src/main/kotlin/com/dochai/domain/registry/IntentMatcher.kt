@@ -71,7 +71,12 @@ class IntentMatcher(private val registry: IntentRegistry) {
             if (p.requiresContext.isNotEmpty() && ctx.lastIntentId !in p.requiresContext) continue
             val slots = p.compiled.match(text) ?: continue
             if (!slotsValid(intent, slots, ctx)) continue
+            if (p.generic && !isLookupTopic(slots)) continue
             offer(IntentCandidate(intent, p.confidence, slots + p.attrs, MatchKind.PATTERN, p.generic))
+        }
+        for (f in intent.frames) {
+            val score = frameScore(f, tokens) ?: continue
+            offer(IntentCandidate(intent, score, f.attrs, MatchKind.PATTERN))
         }
         if (!intent.definition.hidden) {
             val dice = intent.aliases.maxOfOrNull { rawDice(tokens, it) } ?: 0.0
@@ -79,6 +84,44 @@ class IntentMatcher(private val registry: IntentRegistry) {
         }
         return best
     }
+
+    /**
+     * Frame match (see FrameData): at least one core word, every other word a wrapper. Returns the frame's confidence, lowered a little
+     * when a core was matched through a typo, or null when the utterance does not fit the frame.
+     */
+    private fun frameScore(f: RegisteredFrame, tokens: List<String>): Double? {
+        if (tokens.isEmpty() || tokens.size > f.maxTokens) return null
+        var coreHit = false
+        var typo = false
+        for (t in tokens) {
+            when {
+                t in f.cores -> coreHit = true
+                t in f.wrappers -> Unit
+                f.cores.any { it.length >= FUZZY_CORE_MIN_LENGTH && StringSimilarity.tokenSimilarity(t, it) >= FUZZY_CORE_MIN_SIMILARITY } -> {
+                    coreHit = true
+                    typo = true
+                }
+                else -> return null
+            }
+        }
+        return if (coreHit) f.confidence - (if (typo) FRAME_TYPO_DISCOUNT else 0.0) else null
+    }
+
+    /**
+     * The catch-all lookup grammar only claims real lookups. A topic that starts with a number or contains an operator or unit word is
+     * arithmetic or a conversion, and one that starts with "you" or "my" is about the assistant or the user: neither is a web search.
+     */
+    private fun isLookupTopic(slots: Map<String, String>): Boolean {
+        val guard = registry.locale.lookupGuard
+        return slots.values.all { value ->
+            val words = value.split(' ').filter { it.isNotEmpty() }
+            words.isNotEmpty() && !words.first().first().isDigit() &&
+                words.first() !in guardLead && words.none { it in guardBlocked }
+        }
+    }
+
+    private val guardLead: Set<String> = registry.locale.lookupGuard.blockedLeadTokens.toSet()
+    private val guardBlocked: Set<String> = registry.locale.lookupGuard.blockedTokens.toSet()
 
     /** Typed slots must parse; an invalid date means this pattern does not apply (no half-guessing). */
     private fun slotsValid(intent: RegisteredIntent, slots: Map<String, String>, ctx: MatchContext): Boolean =
@@ -126,6 +169,9 @@ class IntentMatcher(private val registry: IntentRegistry) {
 
     private companion object {
         const val STOP_WEIGHT = 0.35
+        const val FUZZY_CORE_MIN_LENGTH = 5
+        const val FUZZY_CORE_MIN_SIMILARITY = 0.8
+        const val FRAME_TYPO_DISCOUNT = 0.03
     }
 }
 

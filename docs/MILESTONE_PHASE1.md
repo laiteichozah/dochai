@@ -54,7 +54,7 @@ Driven over adb with screenshots. Only the items below were seen working.
 
 **Found and fixed on device:** the first install crashed at launch with `PatternSyntaxException` on `\{[a-z_]+}` in `ResponseComposer`. Android's regex engine rejects a bare `}` that the JVM accepts, so no JVM test could catch it. Fixed by escaping the brace; `RegexPortabilityTest` now scans the engine's regex literals (it fails on the old code, passes on the fix).
 
-## HELD-OUT ACCURACY (measured 2026-12-07, command: `./gradlew :core:domain:test --tests '*HeldOut*'`)
+## HELD-OUT ACCURACY, ROUND 1 (measured 2026-12-07; this set is now tuning data, see round 2 below)
 
 `core/testing/src/main/resources/corpus/en-heldout.tsv`, 219 utterances, never tuned on. Written by the same assistant that wrote the grammar, not by independent people, so read the numbers as optimistic.
 
@@ -72,7 +72,41 @@ What the misses show (a diagnosis, not a fix; nothing was tuned):
 - The wrong actions are the serious ones. The catch-all "what is X / who is X" pattern sends several in-scope questions to the needs-internet search (for example "what are you able to do", "how much power is left on my phone"). Open-app wins over "open the app settings of dochai", "take me to dochai settings" and "open the same one again". "open sesame" opens an app named "sesame".
 - Held-out label corrections: after the first run I fixed five of my own labels (three stale slot values from rewording; sports, translation and currency questions expect a needs-internet reply per the spec). No engine data changed. Recorded in the file header.
 
-Next step for accuracy is a judgment call: widen the grammar from the patterns of these failures with fresh tuning rows, then write new held-out rows (these 219 are now seen and must not be reused as a measurement after tuning).
+These 219 rows were then used to widen the grammar (ADR-0008) and moved to `corpus/en-seen-heldout1.tsv` as tuning data. Round 1's
+59.8% no longer describes the engine, and round 2 is not directly comparable to it (different utterances).
+
+## HELD-OUT ACCURACY, ROUND 2 (measured 2026-12-07, command: `./gradlew :core:domain:test`, report in `core/domain/build/reports/corpus/heldout-accuracy.txt`)
+
+How it was made: 168 phrases written before the widening pass, without opening the locale file or the matcher, then kept outside the
+repo (sha256 `9b92768b…1432`) and run once after the pass. At unsealing, 19 rows normalized to rows already in the tuning corpus and
+were removed mechanically, unreworded, before any result was seen; 149 are measured. Caveat: the same assistant wrote the grammar and
+this set, and had seen the round-1 misses, so read the numbers as optimistic. A set written by other people is still needed.
+
+| | Tuning corpus (552, incl. round 1) | Held-out round 2 (149) |
+|---|---|---|
+| Strict accuracy | 100% (2 documented `known:` misses) | **87.9%** (131/149) |
+| Asked "did you mean…?" with the right intent | – | 5 |
+| Missed | – | 7 |
+| **Wrong action** (main safety metric) | – | **6**: 1 with a side effect, 5 text-only replies |
+| Must-not-act rows that ran something | – | 5 of 30 |
+
+Per command, strict: at or above 90%: affirm, battery, cancel, deny, greeting, how_are_you, open_again, open_own_settings, repeat_last,
+thanks (all 100%), open_app 92.9%, needs_internet 90.0%. **Below 90%:** help 88.9% (8/9), nonrun 83.3% (25/30), clear_chat 75% (3/4),
+show_commands 75% (3/4), date 71.4% (10/14), time 66.7% (6/9). Several of these have under ten rows, so one row moves them by 10–25 points.
+
+The six wrong actions, honestly:
+- "start spotify up" ran open_app with the app name "spotify up". AppMatcher still resolves it to Spotify, so the intended app opens, but
+  the slot is wrong. This is the only one with a side effect.
+- "what is love", "what's the point of all this", "what is the capital of the moon" got the offline "I can't search the web" reply (text
+  only). I labelled them must-not-act when writing the set; by the lookup rule they are lookup-shaped questions. Not relabelled, because this
+  set is not tuned on.
+- "navigate to the nearest petrol station" got the needs-internet reply (text only). Batch D turns navigation into a hand-off.
+- "okay" ran the hidden yes intent, which with nothing pending replies "Nothing is waiting for a yes or no" (text only; existing design).
+
+Misses worth fixing in a later pass (not tuned now): "what time have we got", "whats the time rn", "what date are we on", "is it monday
+today", "what day does christmas fall on", "tell me what day it'll be in 4 days", "what's it like outside", "how did the match go last
+night", "what can you actually do", "show me the list of commands", "start a fresh chat" (asked between clear_chat and open_app).
+Fixing them means moving this set to tuning data and writing round 3 first.
 
 ## NOT VERIFIED
 
@@ -102,6 +136,9 @@ Next step for accuracy is a judgment call: widen the grammar from the patterns o
 11. Result cards for battery and date show the same sentence twice (a bubble and the card). The Decisions section says cards that carry their own sentence are shown once; check whether battery/date/time cards should follow that rule.
 12. The Enter key in the composer inserts a newline instead of sending; sending needs the send button. Check whether that is intended.
 13. The first full `check` after a clean Robolectric cache can fail with "Failed to fetch maven artifact android-all-instrumented" when the 207 MB jar downloads under parallel tests. A rerun with the jar cached passed.
+14. Kotlin incremental compilation on this Windows machine repeatedly lost track of classes from another module or file ("Unresolved
+    reference" for classes that exist, or a missing `shrunk-classpath-snapshot.bin`). Cleaning the affected module fixes it each time.
+    Seen four times on 2026-12-07; cause not investigated.
 
 ## DECISIONS
 

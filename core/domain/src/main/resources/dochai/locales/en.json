@@ -74,7 +74,8 @@
       "um",
       "uh",
       "hmm",
-      "just"
+      "just",
+      "yo"
     ],
     "trailingFillers": [
       "please",
@@ -384,7 +385,8 @@
         "good morning dochai",
         "good afternoon dochai",
         "good evening dochai",
-        "sup"
+        "sup",
+        "good day"
       ],
       "examples": [
         "Hello"
@@ -410,7 +412,36 @@
           "Hello. What can I do for you?",
           "Hi there. How can I help tonight?"
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "hello",
+            "hi",
+            "hiya",
+            "heya",
+            "howdy",
+            "greetings",
+            "morning",
+            "afternoon",
+            "evening",
+            "yo",
+            "sup",
+            "hallo",
+            "helo",
+            "hullo",
+            "gday"
+          ],
+          "wrappers": [
+            "good",
+            "there",
+            "again",
+            "you",
+            "everyone",
+            "all"
+          ]
+        }
+      ]
     },
     "how_are_you": {
       "aliases": [
@@ -434,7 +465,29 @@
           "I'm ready to help. What would you like to do?",
           "Doing well, thanks for asking. What can I do for you?"
         ]
-      }
+      },
+      "patterns": [
+        {
+          "pattern": "how (are|have) you [been|doing|feeling|going] [today|lately|now]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "how is [your] (day|morning|evening) [going|been]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "how are things [going]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "are you (ok|okay|well|alright|good|fine) [today]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "how do you feel [today]",
+          "confidence": 0.95
+        }
+      ]
     },
     "thanks": {
       "aliases": [
@@ -466,7 +519,45 @@
           "Anytime.",
           "Happy to help."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "thanks",
+            "thank",
+            "thx",
+            "thnx",
+            "thanx",
+            "cheers",
+            "ta",
+            "appreciate",
+            "appreciated",
+            "thankyou"
+          ],
+          "wrappers": [
+            "you",
+            "so",
+            "very",
+            "much",
+            "lot",
+            "heaps",
+            "kindly",
+            "mate",
+            "many",
+            "great",
+            "really",
+            "kind",
+            "awesome",
+            "perfect",
+            "cool",
+            "all",
+            "i",
+            "okay",
+            "alright",
+            "sir"
+          ]
+        }
+      ]
     },
     "help": {
       "title": "Help",
@@ -505,7 +596,79 @@
         "intro": [
           "Here are a few things to try."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "help",
+            "assist",
+            "assistance"
+          ],
+          "wrappers": [
+            "i",
+            "could",
+            "would",
+            "use",
+            "some",
+            "out",
+            "need",
+            "can",
+            "you",
+            "how",
+            "lost",
+            "am",
+            "little",
+            "bit",
+            "here"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "pattern": "what (can|could|should) (you|i) (do|say|ask|try) [you] [to do] [to you] [for me]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "what are you (able|capable) [of|to do] [of]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "what (kind|sort|types) of (things|stuff|commands) (can|do) you [do|understand|know|handle]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "what [are] [the] (things|stuff) you (can|could) do",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "what do you know how to do",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "how (can|could) you help [me]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "how (can|could) i (use|talk to|ask) you",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "how do i (talk to|use|ask|work with) you",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "(give|show) me [some] (examples|ideas|suggestions) [of commands]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "what should i (say|ask|try) [you]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "i (do not know|am not sure) what to (say|ask|try) [you]",
+          "confidence": 0.95
+        }
+      ]
     },
     "show_commands": {
       "title": "Show all commands",
@@ -533,7 +696,21 @@
         "reply": [
           "Here's everything I can do."
         ]
-      }
+      },
+      "patterns": [
+        {
+          "pattern": "(show|list|see|view|display) [me] [all] [the|your|my] commands [list]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "(what|which) commands (do you have|can i use|are there|are available|do you support|do you know)",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "commands (list|available)",
+          "confidence": 0.95
+        }
+      ]
     },
     "time": {
       "title": "Time",
@@ -568,7 +745,8 @@
         "what is the time on this phone",
         "what time is it here",
         "time here",
-        "local time"
+        "local time",
+        "how late is it"
       ],
       "examples": [
         "What time is it?",
@@ -580,7 +758,49 @@
           "The time is {time}.",
           "It's {time} right now."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "time",
+            "clock",
+            "hour"
+          ],
+          "wrappers": [
+            "do",
+            "you",
+            "have",
+            "got",
+            "know",
+            "idea",
+            "i",
+            "would",
+            "like",
+            "want",
+            "need",
+            "check",
+            "see",
+            "exact",
+            "exactly",
+            "current",
+            "currently",
+            "moment",
+            "here",
+            "local",
+            "phone",
+            "say",
+            "says",
+            "right",
+            "real",
+            "quick",
+            "which",
+            "how",
+            "late",
+            "can",
+            "could"
+          ]
+        }
+      ]
     },
     "date": {
       "title": "Date",
@@ -662,6 +882,20 @@
             "time",
             "battery"
           ]
+        },
+        {
+          "pattern": "[what is] [the] tomorrows date",
+          "confidence": 0.93,
+          "attrs": {
+            "when": "tomorrow"
+          }
+        },
+        {
+          "pattern": "[what is] [the] yesterdays date",
+          "confidence": 0.93,
+          "attrs": {
+            "when": "yesterday"
+          }
         }
       ],
       "examples": [
@@ -686,7 +920,37 @@
         "past_weekday": [
           "{label} was {date}."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "date",
+            "day",
+            "today",
+            "todays",
+            "month",
+            "year"
+          ],
+          "wrappers": [
+            "do",
+            "you",
+            "know",
+            "i",
+            "would",
+            "like",
+            "want",
+            "check",
+            "see",
+            "current",
+            "which",
+            "week",
+            "how",
+            "many",
+            "can",
+            "could"
+          ]
+        }
+      ]
     },
     "battery": {
       "title": "Battery",
@@ -767,7 +1031,62 @@
         "unavailable": [
           "I can't read the battery on this device right now."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "battery",
+            "charge",
+            "charging",
+            "charged",
+            "juice",
+            "power"
+          ],
+          "wrappers": [
+            "how",
+            "much",
+            "many",
+            "long",
+            "longer",
+            "will",
+            "last",
+            "left",
+            "remaining",
+            "level",
+            "percentage",
+            "percent",
+            "status",
+            "life",
+            "ok",
+            "okay",
+            "good",
+            "fine",
+            "low",
+            "looking",
+            "doing",
+            "phone",
+            "phones",
+            "plugged",
+            "full",
+            "i",
+            "am",
+            "have",
+            "got",
+            "do",
+            "you",
+            "know",
+            "check",
+            "see",
+            "want",
+            "running",
+            "enough",
+            "is",
+            "how",
+            "can",
+            "could"
+          ]
+        }
+      ]
     },
     "open_app": {
       "title": "Open apps",
@@ -786,6 +1105,9 @@
       "patterns": [
         {
           "pattern": "(open|launch|start|run|load|fire up|bring up|switch to|go to|take me to) [up] [the] [my] {app} [app]"
+        },
+        {
+          "pattern": "pull up [the] [my] {app} [app]"
         }
       ],
       "examples": [
@@ -843,7 +1165,17 @@
         "which": [
           "Which app should I open?"
         ]
-      }
+      },
+      "patterns": [
+        {
+          "pattern": "(open|launch|start|run|reopen|relaunch) (it|that|this|that one|this one|the same|the same one|the same app|the last one|the last app|the previous one|the previous app) [again|once more|one more time]",
+          "confidence": 0.97
+        },
+        {
+          "pattern": "(reopen|relaunch) [it|that|that one|the app]",
+          "confidence": 0.97
+        }
+      ]
     },
     "open_own_settings": {
       "title": "Dochai settings",
@@ -867,6 +1199,18 @@
         },
         {
           "pattern": "(open|show) [the] settings (in|of|for) dochai [app]",
+          "confidence": 0.97
+        },
+        {
+          "pattern": "(open|launch|start|run|bring up|pull up|go to|take me to|show|switch to) [the] [my] [app] (settings|preferences) (in|of|for) dochai [app]",
+          "confidence": 0.97
+        },
+        {
+          "pattern": "(open|launch|start|run|bring up|pull up|go to|take me to|show|switch to) [the] [my] dochai [app] (settings|preferences)",
+          "confidence": 0.97
+        },
+        {
+          "pattern": "dochai [app] (settings|preferences)",
           "confidence": 0.97
         }
       ],
@@ -914,7 +1258,21 @@
         "confirm": [
           "Clear this chat? It isn't being saved, so it can't be brought back."
         ]
-      }
+      },
+      "patterns": [
+        {
+          "pattern": "(clear|wipe|erase|clean|reset|empty) [the|this|my] (chat|conversation|screen|everything|messages|thread)",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "(start|begin) [a|another] (new|fresh|clean) (chat|conversation|thread)",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "(new|fresh) (chat|conversation|thread)",
+          "confidence": 0.95
+        }
+      ]
     },
     "repeat_last": {
       "title": "Repeat that",
@@ -941,7 +1299,25 @@
         "nothing": [
           "There's nothing to repeat yet."
         ]
-      }
+      },
+      "patterns": [
+        {
+          "pattern": "say (that|it|what you said|your last answer) [again|one more time|once more]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "repeat [that|it|what you said|your last answer|the last answer] [again|one more time|once more]",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "what did you [just|actually] say",
+          "confidence": 0.95
+        },
+        {
+          "pattern": "i did not (hear|catch|get) (that|it) [repeat it|say it again|again]",
+          "confidence": 0.95
+        }
+      ]
     },
     "cancel": {
       "aliases": [
@@ -957,7 +1333,11 @@
         "abort",
         "dismiss",
         "leave it",
-        "skip it"
+        "skip it",
+        "never mind that",
+        "i changed my mind",
+        "cancel it",
+        "leave that"
       ],
       "examples": [
         "Cancel"
@@ -969,7 +1349,26 @@
         "nothing": [
           "There's nothing to cancel."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "cancel",
+            "abort",
+            "stop",
+            "scrap",
+            "nevermind",
+            "forget",
+            "dismiss"
+          ],
+          "wrappers": [
+            "all",
+            "no",
+            "never",
+            "mind"
+          ]
+        }
+      ]
     },
     "affirm": {
       "aliases": [
@@ -990,7 +1389,9 @@
         "absolutely",
         "of course",
         "yes please",
-        "affirmative"
+        "affirmative",
+        "go on",
+        "alright"
       ],
       "examples": [
         "Yes"
@@ -999,7 +1400,40 @@
         "reply": [
           "Nothing is waiting for an answer. What would you like to do?"
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "yes",
+            "yeah",
+            "yep",
+            "yup",
+            "sure",
+            "ok",
+            "okay",
+            "alright",
+            "absolutely",
+            "definitely",
+            "certainly",
+            "affirmative",
+            "correct"
+          ],
+          "wrappers": [
+            "do",
+            "go",
+            "ahead",
+            "on",
+            "thing",
+            "right",
+            "course",
+            "i",
+            "would",
+            "you",
+            "can",
+            "thanks"
+          ]
+        }
+      ]
     },
     "deny": {
       "aliases": [
@@ -1012,7 +1446,11 @@
         "negative",
         "absolutely not",
         "no way",
-        "do not do that"
+        "do not do that",
+        "not really",
+        "i do not want to",
+        "i do not",
+        "no do not"
       ],
       "examples": [
         "No"
@@ -1021,19 +1459,44 @@
         "reply": [
           "Okay. Nothing is waiting for an answer, so there's nothing to cancel."
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "no",
+            "nope",
+            "nah",
+            "negative",
+            "not"
+          ],
+          "wrappers": [
+            "thank",
+            "thanks",
+            "you",
+            "way",
+            "do",
+            "really",
+            "i",
+            "want",
+            "ever",
+            "sure",
+            "absolutely",
+            "so"
+          ]
+        }
+      ]
     },
     "needs_internet": {
       "patterns": [
         {
-          "pattern": "[what is] [the] (weather|weather forecast|forecast|temperature) [like] [outside] [today|tonight|tomorrow|now|this week|this weekend]",
+          "pattern": "[what is|how is] [the] (weather|weather forecast|forecast|temperature) [like] [outside] [today|tonight|tomorrow|now|this week|this weekend]",
           "confidence": 0.95,
           "attrs": {
             "kind": "weather"
           }
         },
         {
-          "pattern": "[what is] [the] (weather|forecast) (in|for|at) {place}",
+          "pattern": "[what is|how is] [the] (weather|forecast|temperature) [like] (in|for|at) {place}",
           "confidence": 0.95,
           "attrs": {
             "kind": "weather"
@@ -1061,7 +1524,7 @@
           }
         },
         {
-          "pattern": "do i need (an umbrella|a jacket|a coat)",
+          "pattern": "do i need (an umbrella|a jacket|a coat|a sweater) [today|tonight|tomorrow]",
           "confidence": 0.95,
           "attrs": {
             "kind": "weather"
@@ -1082,7 +1545,7 @@
           }
         },
         {
-          "pattern": "what is (happening|going on) in the world",
+          "pattern": "what is (happening|going on) in the world [today]",
           "confidence": 0.95,
           "attrs": {
             "kind": "news"
@@ -1248,6 +1711,76 @@
           "attrs": {
             "kind": "generic"
           }
+        },
+        {
+          "pattern": "[what is] [in] [the] (news|headlines|top stories) [update|today]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "news"
+          }
+        },
+        {
+          "pattern": "(how bad is|is there [a lot of|much|any]) traffic [today|now]",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "traffic"
+          }
+        },
+        {
+          "pattern": "[how is] [the] traffic (to|on|near|in) {place}",
+          "confidence": 0.95,
+          "attrs": {
+            "kind": "traffic"
+          }
+        },
+        {
+          "pattern": "{topic} (stock|share) price",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "stocks"
+          }
+        },
+        {
+          "pattern": "how much is {topic} (stock|shares)",
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "stocks"
+          }
+        },
+        {
+          "pattern": "how did [the] {topic} (go|end|turn out)",
+          "confidence": 0.92,
+          "attrs": {
+            "kind": "sports"
+          }
+        },
+        {
+          "pattern": "what is the score (of|in|for) [the] {topic}",
+          "confidence": 0.92,
+          "attrs": {
+            "kind": "sports"
+          }
+        },
+        {
+          "pattern": "how (do|would) (you|i) say {topic} in {place}",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "generic"
+          }
+        },
+        {
+          "pattern": "how (do|would) (you|i) say {topic}",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "generic"
+          }
+        },
+        {
+          "pattern": "[what is] [the] exchange rate [for|of|from] {topic}",
+          "confidence": 0.9,
+          "attrs": {
+            "kind": "generic"
+          }
         }
       ],
       "alternatives": [
@@ -1283,7 +1816,232 @@
         "generic": [
           "That needs the internet, and I work offline. Here's what I can do instead:"
         ]
-      }
+      },
+      "frames": [
+        {
+          "cores": [
+            "weather",
+            "forecast",
+            "temperature",
+            "umbrella",
+            "raining",
+            "snowing",
+            "rain",
+            "snow"
+          ],
+          "wrappers": [
+            "like",
+            "outside",
+            "today",
+            "tonight",
+            "tomorrow",
+            "weekend",
+            "week",
+            "going",
+            "be",
+            "will",
+            "how",
+            "this",
+            "next",
+            "later",
+            "hot",
+            "cold",
+            "warm",
+            "right",
+            "check"
+          ],
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "weather"
+          }
+        },
+        {
+          "cores": [
+            "news",
+            "headlines"
+          ],
+          "wrappers": [
+            "latest",
+            "top",
+            "breaking",
+            "today",
+            "todays",
+            "update",
+            "updates",
+            "going",
+            "world",
+            "happening",
+            "how",
+            "check"
+          ],
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "news"
+          }
+        },
+        {
+          "cores": [
+            "traffic"
+          ],
+          "wrappers": [
+            "how",
+            "bad",
+            "there",
+            "lot",
+            "much",
+            "like",
+            "today",
+            "jams",
+            "heavy",
+            "way",
+            "home",
+            "work",
+            "near",
+            "check",
+            "congestion"
+          ],
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "traffic"
+          }
+        },
+        {
+          "cores": [
+            "stocks",
+            "stock",
+            "shares",
+            "markets",
+            "market",
+            "bitcoin",
+            "crypto",
+            "nasdaq"
+          ],
+          "wrappers": [
+            "price",
+            "prices",
+            "how",
+            "are",
+            "doing",
+            "today",
+            "check",
+            "dow",
+            "stock"
+          ],
+          "confidence": 0.93,
+          "attrs": {
+            "kind": "stocks"
+          }
+        }
+      ]
     }
+  },
+  "frameWrappers": [
+    "what",
+    "is",
+    "are",
+    "the",
+    "a",
+    "an",
+    "it",
+    "my",
+    "me",
+    "of",
+    "to",
+    "tell",
+    "give",
+    "show",
+    "please",
+    "that",
+    "this",
+    "there",
+    "now",
+    "just",
+    "so",
+    "well",
+    "mate",
+    "dochai",
+    "for",
+    "about",
+    "and",
+    "on",
+    "in",
+    "at",
+    "with",
+    "any"
+  ],
+  "lookupGuard": {
+    "blockedTokens": [
+      "plus",
+      "minus",
+      "times",
+      "multiplied",
+      "divided",
+      "over",
+      "squared",
+      "cubed",
+      "percent",
+      "percentage",
+      "root",
+      "equals",
+      "km",
+      "kilometer",
+      "kilometers",
+      "kilometre",
+      "kilometres",
+      "mile",
+      "miles",
+      "meter",
+      "meters",
+      "metre",
+      "metres",
+      "cm",
+      "mm",
+      "inch",
+      "inches",
+      "feet",
+      "foot",
+      "yard",
+      "yards",
+      "kg",
+      "kilo",
+      "kilos",
+      "gram",
+      "grams",
+      "pound",
+      "pounds",
+      "lbs",
+      "ounce",
+      "ounces",
+      "litre",
+      "litres",
+      "liter",
+      "liters",
+      "gallon",
+      "gallons",
+      "cup",
+      "cups",
+      "celsius",
+      "fahrenheit",
+      "mph",
+      "kph"
+    ],
+    "blockedLeadTokens": [
+      "you",
+      "your",
+      "yours",
+      "i",
+      "me",
+      "my",
+      "mine",
+      "we",
+      "our",
+      "us",
+      "this",
+      "that",
+      "it",
+      "its",
+      "dochai",
+      "there"
+    ]
   }
 }

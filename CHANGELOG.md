@@ -5,6 +5,14 @@
 ### Added
 - Held-out English utterance set and `HeldOutAccuracyTest` (reports per-command accuracy; never gates the build).
 - `RegexPortabilityTest`: scans regex literals for constructs Android's regex engine rejects.
+- Paraphrase frames and a lookup guard in the matcher (ADR-0008), with all words in `locales/en.json`, plus new patterns for
+  own-settings, open-again, help, repeat, clear, commands and needs-internet phrasings. Held-out accuracy (fresh set) 87.9% strict.
+- `FrameAndGuardTest`; corpus `known:` marker for documented misses.
+
+### Changed
+- A single typo in a core word of a read-only command now runs it instead of asking "did you mean…?".
+- Round-1 held-out rows moved into the tuning corpus (`en-seen-heldout1.tsv`); a new round-2 held-out set replaces them.
+- Relabelled: "what's the meaning of life" now expects the needs-internet reply (a knowledge topic).
 
 ### Fixed
 - App crashed at launch on Android: an unescaped `}` in a regex that the JVM accepts but Android rejects.

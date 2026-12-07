@@ -448,12 +448,13 @@ class EngineDialogTest {
     @Test
     fun `a near miss asks did you mean with a runnable choice`() = runTest {
         val s = Session()
-        val r = s.say("batery")
+        // "batery" (one typo in a frame core word) now runs outright, which is safe for a read-only command. A typo in a word that is
+        // not a core word is still a near miss.
+        val r = s.say("what tim is it")
         val card = assertIs<ResultCard.Clarification>(r.card)
         assertEquals(ClarificationReason.DID_YOU_MEAN, card.reason)
-        assertTrue(card.choices.any { it.label == "Battery level" })
-        val answer = s.send(EngineInput.Chosen(card.choices.first { it.label == "Battery level" }))
-        assertIs<ResultCard.Battery>(answer.card)
+        val answer = s.send(EngineInput.Chosen(card.choices.first()))
+        assertIs<ResultCard.Time>(answer.card)
     }
 
     @Test

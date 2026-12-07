@@ -18,6 +18,15 @@ class RegisteredPattern(
     val generic: Boolean,
 )
 
+/** A [com.dochai.domain.data.FrameData] with its words normalized and merged with the locale's shared wrappers. */
+class RegisteredFrame(
+    val cores: Set<String>,
+    val wrappers: Set<String>,
+    val confidence: Double,
+    val attrs: Map<String, String>,
+    val maxTokens: Int,
+)
+
 /** One intent with its language-independent definition and the active locale's grammar. */
 class RegisteredIntent(
     val definition: IntentDefinition,
@@ -27,6 +36,7 @@ class RegisteredIntent(
     val aliasTexts: Set<String>,
     val patterns: List<RegisteredPattern>,
     val examples: List<String>,
+    val frames: List<RegisteredFrame> = emptyList(),
 ) {
     val id: String get() = definition.id
 }
@@ -37,6 +47,11 @@ class RegisteredIntent(
  */
 class IntentRegistry(val registry: RegistryData, val locale: LocaleData) {
     val normalizer = Normalizer(locale)
+
+    private fun words(list: List<String>): Set<String> =
+        list.flatMap { normalizer.normalize(it).text.split(' ') }.filter { it.isNotEmpty() }.toSet()
+
+    private val sharedWrappers: Set<String> = words(locale.frameWrappers)
 
     val intents: List<RegisteredIntent> = registry.intents.map { def ->
         val loc = locale.intents[def.id]
@@ -53,6 +68,9 @@ class IntentRegistry(val registry: RegistryData, val locale: LocaleData) {
                 RegisteredPattern(PatternCompiler.compile(it.pattern), it.confidence, it.requiresContext.toSet(), it.attrs, it.generic)
             },
             examples = loc.examples,
+            frames = loc.frames.map {
+                RegisteredFrame(words(it.cores), sharedWrappers + words(it.wrappers), it.confidence, it.attrs, it.maxTokens)
+            },
         )
     }
 
@@ -65,6 +83,7 @@ class IntentRegistry(val registry: RegistryData, val locale: LocaleData) {
         buildSet {
             intents.forEach { i ->
                 i.aliases.forEach { addAll(it) }
+                i.frames.forEach { addAll(it.cores); addAll(it.wrappers) }
                 i.locale.patterns.forEach { p ->
                     p.pattern.split(' ', '(', ')', '[', ']', '|', '{', '}').filter { it.isNotBlank() }.forEach { add(it) }
                 }
