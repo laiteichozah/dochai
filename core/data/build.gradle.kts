@@ -27,5 +27,5 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.room.testing)
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test-junit"))
 }
