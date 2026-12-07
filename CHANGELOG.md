@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Held-out English utterance set and `HeldOutAccuracyTest` (reports per-command accuracy; never gates the build).
+- `RegexPortabilityTest`: scans regex literals for constructs Android's regex engine rejects.
+
+### Fixed
+- App crashed at launch on Android: an unescaped `}` in a regex that the JVM accepts but Android rejects.
+
 ## 0.1.0 — Phase 1: Offline Foundation (unreleased)
 
 ### Added

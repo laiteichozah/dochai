@@ -35,7 +35,7 @@ Nothing has run on a device or emulator yet. Before adding features:
 a. Configure detekt and a formatter (a detekt version is in the catalog but not applied); add a dependency license-report task.
 b. Revisit three workarounds and remove any no longer needed: `ksp.incremental=false`, the forced `kotlin-metadata-jvm`
    (`alignKotlinMetadata`, ADR-0001), the Robolectric native flag.
-c. Write a held-out English utterance set, separate from `core/testing/src/main/resources/corpus/en-phase1.tsv`, and a test that reports
+c. (DONE, see docs/MILESTONE_PHASE1.md) Write a held-out English utterance set, separate from `core/testing/src/main/resources/corpus/en-phase1.tsv`, and a test that reports
    accuracy on it. The existing corpus was used for tuning, so its 100% is not a real accuracy measure. Do not tune against the held-out set.
 d. Only then plan Phase 2.
 

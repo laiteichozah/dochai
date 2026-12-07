@@ -4,11 +4,16 @@
 |---|---|---|---|
 | Engine and grammar | `core/domain/src/test` | JVM | normalizer (incl. Mara `â`/`ô`, NFC), pattern compiler, similarity, date parser, app matcher, engine dialogs, data-file integrity |
 | Utterance corpus | `core/testing/.../corpus/en-phase1.tsv` run by `CorpusAccuracyTest` | JVM | 333 utterances must resolve to the expected intent, or must not execute anything |
+| Held-out utterances | `core/testing/.../corpus/en-heldout.tsv` run by `HeldOutAccuracyTest` | JVM | 219 utterances the grammar was NOT tuned on. Reports accuracy per command and flags any below 90% in `core/domain/build/reports/corpus/heldout-accuracy.txt`. **Does not fail on a miss, on purpose**; it fails only if the set is too small or shares an utterance with the tuning corpus. |
 | ViewModels | `feature/assistant/src/test` | JVM | conversation flow, saving, incognito, errors, restore after process death, deletion elsewhere |
 | Compose UI | `feature/*/src/test/*UiTest.kt` | JVM via Robolectric | empty states, no dead actions, composer enablement, stale choice cards, delete confirmations, permissions wording |
 | Room and DataStore | `core/data/src/test` | JVM via Robolectric | CRUD, search escaping, retention purge, settings round-trip, error log rotation |
 | Retention, export | `app/src/test`, `feature/settings/src/test` | JVM | purge rules, exported JSON shape and diacritics |
 | Build guards | `check` | Gradle | network isolation, manifest permissions, lint |
+
+**Held-out rule.** Never change grammar, aliases, thresholds or locale data to make a held-out row pass. Use the misses to understand
+the engine, then write new tuning rows from the pattern of the failure (not the literal row) and add fresh held-out rows. Every new
+command adds rows to both files.
 
 ```bash
 ./gradlew check                       # everything above plus lint

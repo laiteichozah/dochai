@@ -1,0 +1,239 @@
+# Dochai English HELD-OUT utterance set. Same format as en-phase1.tsv.
+# RULES: this file is a measurement, not a regression gate. Never tune the grammar, aliases, thresholds or locale data against it.
+# When a row here fails, record it; do not change the engine to make this file pass. If the engine is later tuned on a row, move that
+# row to the tuning corpus and write a fresh one here.
+# Written from scratch, without reading the locale file or the tuning corpus rows, in everyday phrasing, typos and filler words.
+# Limitation: written by the same assistant that wrote the grammar, not by independent people. Treat accuracy as an optimistic bound.
+# Label corrections made after the first measurement run (my own mistakes, recorded for honesty): three open_app rows kept a stale slot
+# value after rewording (pinterest, reddit, signal); sports, translation and currency questions must answer with the needs-internet reply
+# per docs/prompts/expand-commands.md, so those three rows expect run:needs_internet with no kind. No engine data was changed.
+# Format: utterance <TAB> run:<intent>[:slot=value...] | soft:<intent> | nonrun
+#
+# --- time ---
+got the time on you	run:time
+any idea what the time is	run:time
+i'd like to know the time	run:time
+what's the time at the moment	run:time
+give me the time	run:time
+what time is it at the moment	run:time
+check what time it is	run:time
+yo what time is it	run:time
+how late is it	run:time
+what's the clock say	run:time
+WHAT HOUR IS IT NOW	run:time
+what time is it currently?	run:time
+uh, what's the time exactly	run:time
+the current time please	run:time
+do you know what time it is	run:time
+what's the exact time	run:time
+tell me current time	run:time
+what time is it dochai	run:time
+whta time is it	soft:time
+what time its it	soft:time
+wats the time	soft:time
+what's teh time	soft:time
+# --- date ---
+tell me what today's date is	run:date
+which day is it today	run:date
+tell me today's date	run:date
+which date is it today	run:date
+i'd like to know today's date	run:date
+hey what date is it today	run:date
+what day of the week is it	run:date
+give me today's date	run:date
+what's the date on tuesday	run:date:when=tuesday
+what day is the 1st of january	run:date
+what is the date next monday	run:date:when=next monday
+what day will it be tomorrow	run:date:when=tomorrow
+tomorrow's date	run:date:when=tomorrow
+what was the date yesterday	run:date:when=yesterday
+what date is it in 3 days	run:date:when=in 3 days
+whats the date in five days	run:date:when=in 5 days
+what's the date on saturday	run:date:when=saturday
+what day is it on sunday	run:date:when=sunday
+what date is it next wednesday	run:date:when=next wednesday
+what is the date in two days	run:date:when=in 2 days
+what's the dat	soft:date
+whats todays dat	soft:date
+what day is it tommorow	run:date
+# --- battery ---
+how much battery do i have left	run:battery
+my battery level please	run:battery
+what's my battery at	run:battery
+how is my battery doing	run:battery
+my battery needs a look, how is it	run:battery
+what percentage is my battery	run:battery
+how much charge do i have	run:battery
+is the phone plugged in and charging	run:battery
+what's the battery percentage	run:battery
+show me my battery level	run:battery
+how much power is left on my phone	run:battery
+please tell me the battery status	run:battery
+tell me my battery status	run:battery
+how charged is the phone	run:battery
+HOW MUCH JUICE IS LEFT	run:battery
+hey dochai how's the battery	run:battery
+bateries left	soft:battery
+whats my batery level	soft:battery
+how much batttery is left	soft:battery
+# --- open_app ---
+open chrome	run:open_app:app=chrome
+please launch chrome	run:open_app:app=chrome
+start the clock app	run:open_app:app=clock
+open the clock	run:open_app:app=clock
+can you open photos	run:open_app:app=photos
+open my photos	run:open_app:app=photos
+open spotify	run:open_app:app=spotify
+launch spotify please	run:open_app:app=spotify
+open gmail	run:open_app:app=gmail
+open the messages app	run:open_app:app=messages
+open messages	run:open_app:app=messages
+launch the phone app	run:open_app:app=phone
+open maps	run:open_app:app=maps
+open files	run:open_app:app=files
+open the files app	run:open_app:app=files
+open instagram	run:open_app:app=instagram
+fire up instagram	run:open_app:app=instagram
+open telegram for me	run:open_app:app=telegram
+can you please launch the calendar	run:open_app:app=calendar
+open calendar	run:open_app:app=calendar
+open facebook	run:open_app:app=facebook
+launch netflix	run:open_app:app=netflix
+open the notes app	run:open_app:app=notes
+open tiktok	run:open_app:app=tiktok
+start up the camera	run:open_app:app=camera
+opn chrome	run:open_app:app=chrome
+open spotfy	run:open_app:app=spotfy
+launhc gmail	run:open_app:app=gmail
+open the calculater	run:open_app:app=calculater
+OPEN PINTEREST	run:open_app:app=pinterest
+open reddit please	run:open_app:app=reddit
+could you open signal for me	run:open_app:app=signal
+open the settings	run:open_app:app=settings
+# --- greeting / small replies ---
+well hello	run:greeting
+hi there	run:greeting
+hey there	run:greeting
+hiya dochai	run:greeting
+helo dochai	run:greeting
+morning	run:greeting
+afternoon dochai	run:greeting
+evening	run:greeting
+hiya hiya	run:greeting
+heya	run:greeting
+how have you been	run:how_are_you
+are you well	run:how_are_you
+how are things	run:how_are_you
+how do you do	run:how_are_you
+you ok	run:how_are_you
+thank you kindly	run:thanks
+thanks heaps	run:thanks
+cheers mate	run:thanks
+many thanks	run:thanks
+thanks so much dochai	run:thanks
+thnx	run:thanks
+ta	run:thanks
+appreciate it	run:thanks
+# --- help / commands ---
+what are the things you can do	run:help
+i could use some help	run:help
+i don't know what to ask	run:help
+what should i say	run:help
+show me what you can do	run:help
+what are you able to do	run:help
+how can you help me	run:help
+give me some examples	run:help
+list of commands	run:show_commands
+what commands do you have	run:show_commands
+show me the commands	run:show_commands
+all commands	run:show_commands
+which commands are there	run:show_commands
+# --- own settings, repeat, again, clear, cancel, yes, no ---
+open the app settings of dochai	run:open_own_settings
+dochai preferences	run:open_own_settings
+take me to dochai settings	run:open_own_settings
+go to the settings in dochai	run:open_own_settings
+say it again	run:repeat_last
+could you say that once more	run:repeat_last
+sorry what	run:repeat_last
+pardon	run:repeat_last
+repeat your last answer	run:repeat_last
+open it once more	run:open_again
+launch that again	run:open_again
+open the same one again	run:open_again
+reopen it	run:open_again
+clear everything	run:clear_chat
+wipe the chat	run:clear_chat
+clear this chat	run:clear_chat
+begin a new chat	run:clear_chat
+new conversation	run:clear_chat
+cancel it	run:cancel
+abort	run:cancel
+forget that	run:cancel
+leave it	run:cancel
+alright yes	run:affirm
+yes do it	run:affirm
+sure thing	run:affirm
+ok go on	run:affirm
+absolutely	run:affirm
+no way	run:deny
+i don't want to	run:deny
+negative	run:deny
+no don't	run:deny
+# --- needs internet (must say so, not guess) ---
+how's the weather outside	run:needs_internet:kind=weather
+is it going to be warm tomorrow	run:needs_internet:kind=weather
+weather in london	run:needs_internet:kind=weather:place=london
+temperature outside	run:needs_internet:kind=weather
+do i need a jacket today	run:needs_internet:kind=weather
+what's the weather like in tokyo	run:needs_internet:kind=weather:place=tokyo
+top stories today	run:needs_internet:kind=news
+what's in the news	run:needs_internet:kind=news
+today's headlines	run:needs_internet:kind=news
+news update	run:needs_internet:kind=news
+google pizza places	run:needs_internet:kind=search
+search for dog food	run:needs_internet:kind=search
+look up the capital of peru	run:needs_internet:kind=search
+who won the world cup	run:needs_internet
+tesla stock price	run:needs_internet:kind=stocks
+how are the markets doing	run:needs_internet:kind=stocks
+price of bitcoin	run:needs_internet:kind=stocks
+how bad is traffic	run:needs_internet:kind=traffic
+traffic to work	run:needs_internet:kind=traffic
+is there a lot of traffic	run:needs_internet:kind=traffic
+# --- must NOT act: other apps' features, near-misses, noise, unsupported ---
+what time does the shop close	nonrun
+the time of my life	nonrun
+battery charger shopping	nonrun
+open sesame	nonrun
+asdf qwer	nonrun
+lorem ipsum dolor	nonrun
+blue elephant lamp	nonrun
+call my brother	nonrun
+text dad i'm running late	nonrun
+play my workout playlist	nonrun
+what's the meaning of life	nonrun
+hmmm	nonrun
+uh	nonrun
+set a timer for ten minutes	nonrun
+wake me up at 7	nonrun
+remind me to buy bread	nonrun
+turn the volume down	nonrun
+switch on the torch	nonrun
+brighter screen	nonrun
+send an email to my boss	nonrun
+delete my photos	nonrun
+shut down	nonrun
+reboot the phone	nonrun
+what's 5 plus 5	nonrun
+convert 10 miles to km	nonrun
+translate hello into french	run:needs_internet
+what is the exchange rate for euros	run:needs_internet
+the date of the meeting	nonrun
+date of birth form	nonrun
+my battery is dead and i'm sad	nonrun
+i need a new phone battery	nonrun
+what a lovely day	nonrun
+book a table for two	nonrun
+navigate home	nonrun
+order a pizza	nonrun

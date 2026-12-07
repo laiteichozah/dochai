@@ -54,6 +54,26 @@ Driven over adb with screenshots. Only the items below were seen working.
 
 **Found and fixed on device:** the first install crashed at launch with `PatternSyntaxException` on `\{[a-z_]+}` in `ResponseComposer`. Android's regex engine rejects a bare `}` that the JVM accepts, so no JVM test could catch it. Fixed by escaping the brace; `RegexPortabilityTest` now scans the engine's regex literals (it fails on the old code, passes on the fix).
 
+## HELD-OUT ACCURACY (measured 2026-12-07, command: `./gradlew :core:domain:test --tests '*HeldOut*'`)
+
+`core/testing/src/main/resources/corpus/en-heldout.tsv`, 219 utterances, never tuned on. Written by the same assistant that wrote the grammar, not by independent people, so read the numbers as optimistic.
+
+| | Tuning corpus (333) | Held-out (219) |
+|---|---|---|
+| Strict accuracy (ran the expected intent, or correctly did nothing) | 100% (tuned on it) | **59.8%** (131/219) |
+| Asked "did you mean…?" offering the right intent | – | 48 |
+| Missed (fallback, or a clarification without the right intent) | – | 28 |
+| Wrong action (ran a different intent, or acted when it should not) | – | 12 |
+
+Per command, strict (at or above 90%: open_app, how_are_you, nonrun; every other command is below the bar): open_app 100% (33/33), how_are_you 100% (5/5), nonrun 90.9% (30/33), date 65.2%, needs_internet 54.5%, repeat_last 60%, show_commands 60%, deny 50%, open_again 50%, clear_chat 40%, battery 36.8%, thanks 37.5%, greeting 30%, open_own_settings 25%, time 22.7%, affirm 20%, help 12.5%, cancel 75%. Full list of misses: `core/domain/build/reports/corpus/heldout-accuracy.txt` after running the test.
+
+What the misses show (a diagnosis, not a fix; nothing was tuned):
+- Most "misses" are a correct but low-confidence match. Simple paraphrases such as "give me the time" or "thanks heaps" score 0.6–0.8 and so ask "did you mean…?" instead of running (threshold 0.85, ADR-0007). Safe, but it costs a tap and the grammar is narrow.
+- The wrong actions are the serious ones. The catch-all "what is X / who is X" pattern sends several in-scope questions to the needs-internet search (for example "what are you able to do", "how much power is left on my phone"). Open-app wins over "open the app settings of dochai", "take me to dochai settings" and "open the same one again". "open sesame" opens an app named "sesame".
+- Held-out label corrections: after the first run I fixed five of my own labels (three stale slot values from rewording; sports, translation and currency questions expect a needs-internet reply per the spec). No engine data changed. Recorded in the file header.
+
+Next step for accuracy is a judgment call: widen the grammar from the patterns of these failures with fresh tuning rows, then write new held-out rows (these 219 are now seen and must not be reused as a measurement after tuning).
+
 ## NOT VERIFIED
 
 - **Still not verified on a device:** tapping a choice chip and the app actually launching, the share sheet, Settings, History, Commands, About and Diagnostics screens, rotation, tablet/foldable layout, light theme, dynamic color, haptics, the splash on cold start timing, and any API level other than 37. Only one phone was used; no emulator exists on this machine.
