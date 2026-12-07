@@ -38,9 +38,25 @@ The readiness chip reads "Setup incomplete — coming in a later update" and is 
 | Built APK's permissions (`aapt2 dump permissions`) | only the app-private `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` added by AndroidX Core; no `INTERNET`, no `QUERY_ALL_PACKAGES` |
 | Hilt graph | validated at compile time (the app compiles) |
 
+## VERIFIED ON DEVICE (2026-12-07, one phone: Samsung SM-A176B, Android API 37, debug build, dark theme, default font scale)
+
+Driven over adb with screenshots. Only the items below were seen working.
+
+| Check | Result |
+|---|---|
+| Install and launch of the debug build | Launches, no crash in the crash log |
+| Assistant home | Splash, "Good morning" greeting, readiness chip ("Setup incomplete — coming in a later update"), starter chips, composer, bottom bar all rendered |
+| Bottom bar and keyboard | Bottom bar hides while the keyboard is open |
+| "what time is it" | Time card shown |
+| "battery" | Real read: 93%, charging, ETA, card with ring |
+| "what's the date tomorrow" | "Tomorrow is Tuesday, 8 December 2026" (correct for the device date) |
+| "open calculator" | Ambiguity question with choice chips (the phone has three calculator apps) |
+
+**Found and fixed on device:** the first install crashed at launch with `PatternSyntaxException` on `\{[a-z_]+}` in `ResponseComposer`. Android's regex engine rejects a bare `}` that the JVM accepts, so no JVM test could catch it. Fixed by escaping the brace; `RegexPortabilityTest` now scans the engine's regex literals (it fails on the old code, passes on the fix).
+
 ## NOT VERIFIED
 
-- **Nothing was run on a device or emulator** (none available: no emulator, no KVM). Launching, rendering, scrolling, IME behavior, the splash screen, app launching, real battery reads and the share sheet are untested on hardware.
+- **Still not verified on a device:** tapping a choice chip and the app actually launching, the share sheet, Settings, History, Commands, About and Diagnostics screens, rotation, tablet/foldable layout, light theme, dynamic color, haptics, the splash on cold start timing, and any API level other than 37. Only one phone was used; no emulator exists on this machine.
 - **The minified release build was not executed.** The bundle builds and contains the data files, but whether R8 breaks JSON loading, Room or Hilt at runtime is unknown. Smoke-test a release build before shipping.
 - **Accessibility** — semantics and 48 dp targets were designed in and a few are asserted in UI tests, but no TalkBack, Switch Access, 200% font scale, RTL or color-contrast check was done. No screenshots were produced; no screenshot tests exist (they need Robolectric's native runtime, see KNOWN ISSUES).
 - **Real-world understanding accuracy.** The corpus is a regression suite the grammar was tuned on. Its 100% is not a prediction. A held-out set is needed.
@@ -62,6 +78,10 @@ The readiness chip reads "Setup incomplete — coming in a later update" and is 
 7. The Commands screen lists up to four examples per command, taken from the locale file in file order.
 8. Dochai's own license is not chosen.
 9. Only English exists. No Mara data was written, and no Mara speech or text capability is claimed anywhere; the normalizer test only proves diacritics (`â`, `ô`) and NFC are preserved.
+10. App-choice chips can look identical. With three installed apps labelled "Calculator", "Calculator" and "Calculator 2", the first two chips cannot be told apart. They need a disambiguator.
+11. Result cards for battery and date show the same sentence twice (a bubble and the card). The Decisions section says cards that carry their own sentence are shown once; check whether battery/date/time cards should follow that rule.
+12. The Enter key in the composer inserts a newline instead of sending; sending needs the send button. Check whether that is intended.
+13. The first full `check` after a clean Robolectric cache can fail with "Failed to fetch maven artifact android-all-instrumented" when the 207 MB jar downloads under parallel tests. A rerun with the jar cached passed.
 
 ## DECISIONS
 
