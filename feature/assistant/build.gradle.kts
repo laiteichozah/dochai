@@ -22,5 +22,8 @@ dependencies {
 
     testImplementation(project(":core:testing"))
     testImplementation(kotlin("test-junit"))
+    // Compose UI tests run on the JVM through Robolectric (see docs/TESTING.md for what has and has not been run).
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
     testImplementation(libs.turbine)
 }

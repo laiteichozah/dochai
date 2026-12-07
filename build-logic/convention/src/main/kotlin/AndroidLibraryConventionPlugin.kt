@@ -10,6 +10,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
         pluginManager.apply("com.android.library")
         pluginManager.apply("dochai.guards")
         alignCoroutines()
+        maybeExcludeRobolectricNative()
         extensions.configure<LibraryExtension> {
             compileSdk {
                 version = release(DochaiBuild.COMPILE_SDK) { minorApiLevel = DochaiBuild.COMPILE_SDK_MINOR }

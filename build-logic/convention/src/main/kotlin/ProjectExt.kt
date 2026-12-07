@@ -46,3 +46,14 @@ internal fun Project.alignKotlinMetadata() {
         }
     }
 }
+
+/**
+ * Opt-in for sandboxes where Maven Central throttles the 165 MB Robolectric native runtime
+ * (`-Pdochai.excludeRobolectricNative=true`). Compose UI tests and Room tests run without it (verified);
+ * only native-graphics screenshot tests need it. Off by default, so normal builds are unchanged.
+ */
+internal fun Project.maybeExcludeRobolectricNative() {
+    if (providers.gradleProperty("dochai.excludeRobolectricNative").orNull == "true") {
+        configurations.configureEach { exclude(mapOf("group" to "org.robolectric", "module" to "nativeruntime-dist-compat")) }
+    }
+}

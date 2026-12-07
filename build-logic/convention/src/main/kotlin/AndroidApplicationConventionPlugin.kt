@@ -10,6 +10,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         pluginManager.apply("com.android.application")
         pluginManager.apply("dochai.guards")
         alignCoroutines()
+        maybeExcludeRobolectricNative()
         extensions.configure<ApplicationExtension> {
             compileSdk {
                 version = release(DochaiBuild.COMPILE_SDK) { minorApiLevel = DochaiBuild.COMPILE_SDK_MINOR }
