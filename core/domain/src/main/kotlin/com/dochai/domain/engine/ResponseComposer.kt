@@ -49,6 +49,6 @@ class ResponseComposer(private val locale: LocaleData, private val picker: Varia
     }
 
     private companion object {
-        val PLACEHOLDER = Regex("\\{[a-z_]+}")
+        val PLACEHOLDER = Regex("\\{[a-z_]+\\}")
     }
 }
