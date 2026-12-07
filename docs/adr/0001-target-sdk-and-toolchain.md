@@ -21,3 +21,26 @@ recent compile APIs.
   processor classpath (`alignKotlinMetadata`). Remove that when Hilt supports Kotlin 2.5 natively.
 - KSP incremental mode is switched off (`ksp.incremental=false`) because it repeatedly failed with "Number of loaded files in snapshots
   differs" when sources changed. This costs build time and should be revisited on the next KSP release.
+
+## Build health: `kotlin.incremental=false` tried and not kept (2026-12-07)
+Kotlin incremental compilation sometimes lost classes on this Windows machine (MILESTONE known issue 14). Turning it off was measured
+with `assembleDebug --no-build-cache`, one run per scenario, a fresh daemon per mode, on the same machine:
+
+| Scenario | Incremental on (default) | `-Pkotlin.incremental=false` |
+|---|---|---|
+| Clean build | 283 s | 342 s |
+| No-op rebuild | 39 s | 28 s |
+| Comment edit in `:core:domain` (two runs) | 54 s, 85 s | 86 s, 141 s |
+| Add a public function in `:core:domain` | 55 s, failed\* | 171 s |
+| Change that function's body | 47 s | 58 s |
+| Delete that function | 47 s | 79 s |
+| Comment edit in `:feature:assistant` (two runs) | 40 s, 39 s | 55 s, 52 s |
+| Sum of the seven edit builds | 367 s | 642 s (+75%) |
+
+\* `Could not create ZIP .../core/domain/build/libs/domain.jar`: Windows refused to overwrite a jar that another process held open
+(the log also warned about several Kotlin daemon sessions). The Kotlin compile had succeeded; this is not the lost-class failure.
+
+The lost-class failure did not occur in either mode in this sample, so there is no evidence the flag removes it, and it costs about
+20% on a clean build and 75% on edit builds. **Decision: not kept.** `gradle.properties` is unchanged. The workaround stays: clean the
+affected module (`./gradlew :core:domain:clean`), and `./gradlew --stop` if Gradle hangs. Revisit if the failure becomes frequent.
+

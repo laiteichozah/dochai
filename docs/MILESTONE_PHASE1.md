@@ -148,7 +148,10 @@ further held-out accuracy will be reported until it exists.
 13. The first full `check` after a clean Robolectric cache can fail with "Failed to fetch maven artifact android-all-instrumented" when the 207 MB jar downloads under parallel tests. A rerun with the jar cached passed.
 14. Kotlin incremental compilation on this Windows machine repeatedly lost track of classes from another module or file ("Unresolved
     reference" for classes that exist, or a missing `shrunk-classpath-snapshot.bin`). Cleaning the affected module fixes it each time.
-    Seen four times on 2026-12-07; cause not investigated.
+    Seen four times on 2026-12-07; cause not investigated. Turning Kotlin incremental compilation off was measured (ADR-0001): the
+    failure did not reproduce in either mode over 18 builds, and the flag made edit builds about 75% slower, so it was not kept. One build
+    in that run failed differently: Windows would not overwrite `core/domain/build/libs/domain.jar` because another process held it open.
+    The 20-minute hang after tests was not reproduced; `./gradlew --stop` clears it.
 
 ## DECISIONS
 

@@ -17,9 +17,18 @@ command adds rows to both files. When a set has been measured and the grammar is
 (as `en-seen-heldout1.tsv` was) and write a fresh held-out set before the change, kept out of the repo until it is measured.
 
 ```bash
-./gradlew check                       # everything above plus lint
-./gradlew :core:domain:test           # fastest loop for engine work
+./gradlew :core:domain:test                          # engine, grammar, corpora (pure JVM, fastest loop)
+./gradlew :core:domain:test --tests '*EngineDialogTest'   # one test class
+./gradlew :feature:assistant:testDebugUnitTest       # one Android module's unit and Compose UI tests
+./gradlew :core:data:testDebugUnitTest               # Room and DataStore tests
+./gradlew check                                      # everything above plus lint and the guards
+./gradlew check assembleDebug bundleRelease          # before every push
 ```
+
+**Timing.** The full `check assembleDebug bundleRelease` takes about **15 minutes** on the development machine (measured between 6 and
+15 minutes; 8 min 32 s on 2026-12-07). Run one module's tests while working and the full command before a push. A foreground shell with a
+10-minute limit will cut the full run off, so run it in the background. If a build reports "Unresolved reference" for a class that exists,
+run `./gradlew :<module>:clean` (MILESTONE known issue 14); if Gradle stops responding after tests, `./gradlew --stop`.
 
 ## Sandbox note
 Robolectric's 165 MB native runtime (`nativeruntime-dist-compat`) can be refused by Maven Central (HTTP 429, quota-style limit) behind a shared
