@@ -27,7 +27,7 @@ The readiness chip reads "Setup incomplete — coming in a later update" and is 
 | Check | Result |
 |---|---|
 | `./gradlew check assembleDebug bundleRelease -Pdochai.excludeRobolectricNative=true` | exit 0 |
-| Debug APK built | `app-debug.apk`, 15.96 MB |
+| Debug APK built | `app-debug.apk`, 16.07 MB |
 | Release bundle built (R8 minify + shrink resources on) | `app-release.aab`, 5.38 MB, unsigned; contains `dochai/registry/registry.json` and `dochai/locales/en.json` |
 | Unit and UI tests, debug variant | **145 run, 0 failed**: domain 91, data 13, assistant 29, settings 9, app 3 |
 | Of those, Compose UI tests (Robolectric) | assistant 8, settings 6 — all passed |
