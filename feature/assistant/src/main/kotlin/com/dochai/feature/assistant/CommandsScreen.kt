@@ -48,7 +48,7 @@ fun CommandsScreen(groups: List<CommandGroup>, onTry: (String) -> Unit, modifier
                 Text(stringResource(R.string.commands_intro), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             groups.forEach { group ->
-                item(key = "h-${group.category}") {
+                if (group.category.isNotBlank()) item(key = "h-${group.category}") {
                     Text(
                         group.category,
                         style = MaterialTheme.typography.titleMedium,

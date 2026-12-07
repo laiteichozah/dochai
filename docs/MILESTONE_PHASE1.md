@@ -1,0 +1,82 @@
+# Milestone report — Phase 1: Offline Foundation
+
+Branch `claude/new-session-l5vzfx`. Everything below was produced and checked in a cloud Linux container without a device or emulator.
+"Verified" means a command was run and its result observed in this session. Anything else is listed under NOT VERIFIED.
+
+## IMPLEMENTED
+
+**Build and structure**
+- Multi-module Gradle build (`:app`, `:core:{domain,data,designsystem,testing}`, `:feature:{assistant,settings}`, `build-logic`), version catalog, convention plugins.
+- Guards wired into `check`: `checkNetworkIsolation` (all modules) and `verify<Variant>ManifestPermissions` (app), reading `config/permissions-allowlist.txt` (empty in Phase 1).
+- Manifest with **no permissions**, a `<queries>` launcher-intent entry, `allowBackup=false`, data-extraction and backup rules excluding every domain, `localeConfig`, FileProvider limited to `cache/exports/`.
+
+**Design system** — dark and light themes, bundled Inter / Cinzel / Cormorant Garamond (OFL, licenses included), spacing/radius/motion tokens, reduced-motion handling, haptics toggle, message bubbles (long-press and TalkBack actions), result cards (time, date, battery, app launch, clarification, confirmation, help, offline limit, error), composer, readiness chip, empty/loading states, settings rows.
+
+**Command engine** (`:core:domain`) — normalization, typo-tolerant scoring, clarification ("did you mean", ambiguity), policy/confirmation, short-term context with 5-turn / 10-minute expiry, truthful outcome statuses, data-driven grammar and responses.
+Commands: greeting, how are you, thanks, help, show commands, time, date (relative dates, weekdays, offsets), battery, open app (fuzzy app matching, ambiguity choices, "open it again"), open own settings, repeat, clear chat, cancel / yes / no, needs-internet fallback with alternatives.
+
+**Screens** — Assistant (greeting + starters, transcript, cards, follow-up chips, composer, not-saved notice, new conversation, copy/share/delete message), History (search, open, delete, delete all, empty / no-results / off states), Commands (catalog generated from the registry, "Try", "Coming later"), Settings (General, Appearance, Privacy & data, Permissions, About, Diagnostics), About, Diagnostics (list, share, clear, empty state).
+The readiness chip reads "Setup incomplete — coming in a later update" and is not clickable (nothing exists behind it).
+
+**Data** — Room history with exported schema v1, search, retention purge, export to JSON; DataStore settings; local rotating error log; incognito and "don't save".
+
+**Docs** — README, ARCHITECTURE, ADR-0001…0007, PRIVACY, PERMISSIONS, TESTING, THIRD_PARTY_LICENSES, CHANGELOG, CI workflow.
+
+## VERIFIED (commands run here, results observed)
+
+| Check | Result |
+|---|---|
+| `./gradlew check assembleDebug bundleRelease -Pdochai.excludeRobolectricNative=true` | exit 0 |
+| Debug APK built | `app-debug.apk`, 15.96 MB |
+| Release bundle built (R8 minify + shrink resources on) | `app-release.aab`, 5.38 MB, unsigned; contains `dochai/registry/registry.json` and `dochai/locales/en.json` |
+| Unit and UI tests, debug variant | **145 run, 0 failed**: domain 91, data 13, assistant 29, settings 9, app 3 |
+| Of those, Compose UI tests (Robolectric) | assistant 8, settings 6 — all passed |
+| Of those, Room and DataStore tests (Robolectric) | 13 — all passed |
+| Utterance corpus (333 rows) | 100% — **tuned against this same corpus**, see caveat |
+| Lint (debug and release, production sources, all Android modules) | 0 findings after fixes; one rule (`ObsoleteSdkInt`) is disabled in `app/lint.xml` because following its advice broke the build |
+| `checkNetworkIsolation`, `verifyDebugManifestPermissions` | pass |
+| Built APK's permissions (`aapt2 dump permissions`) | only the app-private `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` added by AndroidX Core; no `INTERNET`, no `QUERY_ALL_PACKAGES` |
+| Hilt graph | validated at compile time (the app compiles) |
+
+## NOT VERIFIED
+
+- **Nothing was run on a device or emulator** (none available: no emulator, no KVM). Launching, rendering, scrolling, IME behavior, the splash screen, app launching, real battery reads and the share sheet are untested on hardware.
+- **The minified release build was not executed.** The bundle builds and contains the data files, but whether R8 breaks JSON loading, Room or Hilt at runtime is unknown. Smoke-test a release build before shipping.
+- **Accessibility** — semantics and 48 dp targets were designed in and a few are asserted in UI tests, but no TalkBack, Switch Access, 200% font scale, RTL or color-contrast check was done. No screenshots were produced; no screenshot tests exist (they need Robolectric's native runtime, see KNOWN ISSUES).
+- **Real-world understanding accuracy.** The corpus is a regression suite the grammar was tuned on. Its 100% is not a prediction. A held-out set is needed.
+- **Dynamic color, haptics, edge-to-edge insets, the keyboard-hides-bottom-bar behavior and the phone/tablet breakpoint (600 dp)** were not seen on a device.
+- **Performance** — cold start, memory, APK size budget and engine latency were not measured (the engine is plain string work on small tables; no number is claimed).
+- **Android versions** — nothing was run on API 26–36 specifically. Robolectric ran with SDK 35.
+- **Release signing, Play listing, Data safety form** — out of scope; the bundle is unsigned.
+- **Static analysis beyond Android lint** (detekt, spotless/ktlint) is not configured.
+- **CI workflow** is written but has not run on GitHub.
+
+## KNOWN ISSUES
+
+1. **Robolectric native runtime and Maven Central throttling.** In this container Maven Central answered HTTP 429 with a ~24 h `Retry-After` for the 165 MB `nativeruntime-dist-compat` jar. The tests that matter pass without it, so `-Pdochai.excludeRobolectricNative=true` leaves it out. Without the flag, in a throttled environment, test classpaths fail to resolve; on unthrottled machines and GitHub runners the default build is unchanged.
+2. **KSP incremental mode is off** (`ksp.incremental=false`) after repeated "Number of loaded files in snapshots differs" failures. Slower builds; revisit with the next KSP.
+3. **Hilt 2.61 vs Kotlin 2.5 metadata** needed a forced `kotlin-metadata-jvm` version on the processor classpath (ADR-0001).
+4. A message deleted from the screen in the instant before its History write finishes can remain in History (narrow race; no data is exposed that the user did not create).
+5. Reopening a saved conversation restores messages but not the engine's short-term context, so "and tomorrow?" will not follow an old date question.
+6. Switching retention to "Don't save" stops new saving but leaves existing history until deleted (stated in the setting's summary).
+7. The Commands screen lists up to four examples per command, taken from the locale file in file order.
+8. Dochai's own license is not chosen.
+9. Only English exists. No Mara data was written, and no Mara speech or text capability is claimed anywhere; the normalizer test only proves diacritics (`â`, `ô`) and NFC are preserved.
+
+## DECISIONS
+
+- Target SDK 37, compile SDK 37.1 (Compose requirement), min SDK 26, JDK 21 toolchain — ADR-0001.
+- Hilt, type-safe Navigation Compose, module split, no generative AI, no WorkManager in Phase 1, engine thresholds — ADR-0002…0007.
+- Cards that carry their own sentence (clarification, confirmation, help, offline limit, error) are shown once, as the card, rather than as a bubble plus a duplicate card.
+- Only the newest assistant message can be answered; older choice cards stay visible but disabled.
+- Opening a conversation from History, or tapping a Commands example, opens a fresh Assistant entry with that argument.
+- Release builds are unsigned; the build never needs or stores a key.
+- Environment: to build here I installed Android SDK platforms/build-tools in the container (including accepting the SDK licenses) and created a cloud environment for the session; neither is part of the repository.
+
+## NEXT
+
+1. Run the debug and a minified release build on at least one phone and one tablet/foldable emulator; fix what appears; record TalkBack, font-scale and RTL checks.
+2. Write a held-out English utterance set with other people and measure the engine on it before tuning further.
+3. Set up detekt and a formatter; add a license-report task.
+4. Revisit `ksp.incremental`, the Hilt/Kotlin-metadata override, and the Robolectric flag on the next dependency updates.
+5. Phase 2 per the master prompt (more intents and context), keeping the guards: any new permission goes into `permissions-allowlist.txt` in the same change as its feature and its explanation screen.

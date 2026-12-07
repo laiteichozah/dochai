@@ -22,11 +22,10 @@ class CommandsViewModel @Inject constructor(registry: IntentRegistry) : ViewMode
                 examples = it.examples.take(MAX_EXAMPLES),
             )
         }
-        .groupBy { registry.get(it.id)?.locale?.category ?: OTHER }
+        .groupBy { registry.get(it.id)?.locale?.category.orEmpty() }
         .map { (category, commands) -> CommandGroup(category, commands) }
 
     private companion object {
         const val MAX_EXAMPLES = 4
-        const val OTHER = "Other"
     }
 }
