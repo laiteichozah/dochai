@@ -8,7 +8,7 @@ You are extending Dochai AI with the everyday commands below. Work in small batc
 
 ## 0. Before writing any command
 1. Read `CLAUDE.md`, `docs/MILESTONE_PHASE1.md`, `ARCHITECTURE.md` and `docs/adr/`.
-2. Ask me to attach `Dochai_AI_Master_Prompt_v3.txt` if you do not have it. If it assigns any command below to a later phase, or contradicts anything here, the master prompt wins. List the conflicts and ask me before building those commands.
+2. Read the master prompt (`docs/Dochai AI Master Prompt v3.txt`) and `docs/adr/0009-command-scope-and-phase-alignment.md`. **The master prompt wins** over this file. The conflicts found on 2026-12-07 were decided by the owner in ADR-0009 and this file was edited to match; do not reopen them. If you find a new conflict, list it and ask before building that command.
 3. If the on-device checks in `CLAUDE.md` ("First job on a real machine") have not been done, tell me, and do not mark anything VERIFIED that you have not seen run.
 4. Do item (c) of CLAUDE.md first: write a held-out English utterance set, written separately from the tuning corpus, plus a test that reports accuracy on it. Never tune against it. Every batch below adds rows to the tuning corpus AND to the held-out set.
 
@@ -22,7 +22,11 @@ You are extending Dochai AI with the everyday commands below. Work in small batc
   - `OFFLINE_LIMIT` for things that need the internet.
 - No new permission without: an entry in `config/permissions-allowlist.txt` in the same commit, an in-app explanation shown BEFORE the system prompt, the feature degrading gracefully when denied, and a note in `docs/PERMISSIONS.md`.
 - No networking APIs (guard `checkNetworkIsolation`). Handing a URL to the browser is allowed; fetching it is not.
-- Risk and confirmation: anything destructive or hard to undo uses `ConfirmMode.ALWAYS` or `WHEN_IRREVERSIBLE` through the existing confirmation path and `ConfirmationCard`.
+- Risk and confirmation follow master prompt §11.5, through the existing confirmation path and `ConfirmationCard`:
+  - Tier 0 (read-only): no confirmation.
+  - Tier 1 (benign, reversible, explicit: open app, flashlight, add to list, open a settings panel): no confirmation when explicit and unambiguous; Undo offered.
+  - Tier 2 (scheduled or persistent: reminders, alarms, timers, volume, deleting): confirm **whenever any value was inferred or fuzzy-matched**, showing the exact values. Bulk deletes always confirm, then offer Undo; deleting one item gets Undo and no confirmation.
+  - Tier 3 (sensitive: contacts, call and message hand-off, location): explicit permission where one applies, and a ConfirmationCard before **every** request.
 - No dead UI: anything not built is hidden or labeled "Coming later".
 - All UI strings in string resources. Prefer no new dependencies. Record any real decision as a new ADR.
 - Each command ships with: registry entry, locale aliases/patterns/examples/responses, a handler, domain tests, rows in both corpora, a result card or plain reply, and a line in the Commands catalog (it is generated from the registry, so check it renders).
@@ -37,11 +41,11 @@ You are extending Dochai AI with the everyday commands below. Work in small batc
 | `calculate` | "what's 15% of 240", "12 times 8 plus 5", "square root of 144", "what is 2 to the power of 10" | Write a small safe expression parser (no `eval`). Respect precedence and parentheses. Handle divide-by-zero and overflow with a clear reply. Number words ("twelve") come from the locale's number table. |
 | `convert_unit` | "5 km in miles", "70 F in celsius", "how many cups in a litre", "2 kg to pounds" | Length, mass, volume, temperature, speed, area, data size. Unit names and plurals in locale data; factors in a language-independent table. Say when a conversion is not supported. |
 | `split_bill` | "split 120 among 4", "split 120 with 10% tip between 3" | Rounds to 2 decimals; show per-person amount and total. |
-| `date_math` | "days until Christmas", "how many days between 3 March and 20 June", "what day is 3 weeks from Friday", "what week of the year is it", "is 2028 a leap year", "how many days in February 2027" | Extend the existing date parser. Fixed-date holidays only when the locale file defines them; do not invent holidays. |
+| `date_math` | "days until Christmas", "what week of the year is it", "is 2028 a leap year", "how many days in February 2027" | **Only what the current date parser can do** (ADR-0009). Expressions it cannot parse ("what day is 3 weeks from Friday", "how many days between 3 March and 20 June") must fall back honestly to the closest commands, never give a wrong answer; add them to the tuning corpus as expected non-runs, to be relabelled when the Phase 2 time-expression parser (§11.4) lands. Fixed-date holidays only when the locale file defines them; do not invent holidays. |
 | `world_time` | "time in Tokyo", "what time is it in London", "time difference between Delhi and New York" | Currently routed to needs-internet. The device has time-zone data, so answer offline from `java.time` using a city-to-zone table in the locale file. Say plainly when a place is not in the table. Remove `WORLD_TIME` from the needs-internet fallback only after this passes. |
 | `random_pick` | "flip a coin", "roll a die", "roll two dice", "pick a number from 1 to 10", "choose between pizza and pasta" | Inject a `Random` so tests are deterministic. |
-| `device_info` | "how much storage is free", "how much memory", "what Android version", "what phone is this", "how long since my phone restarted" | Local reads only (`StatFs`, `ActivityManager`, `Build`). New port in domain, adapter in `:core:data`. |
-| `small_talk` | "who are you", "what's your name", "tell me a joke", "good morning", "goodbye", "I'm bored" | Fixed lines from the locale file, with several variants. No claims about feelings or abilities Dochai lacks. |
+| `device_info` | "how much storage is free", "how much memory", "what Android version", "what phone is this", "how long since my phone restarted" | Local reads only (`StatFs`, `ActivityManager`, `Build`). Port in `:core:domain`, adapter in the new **`:service:device`** module (master prompt §10, ADR-0009). Move the battery adapter there too if the move is small and safe. |
+| `small_talk` | "who are you", "what are you", "what's your name", "thanks", "goodbye" | **Identity, thanks and goodbyes only** (ADR-0009). No jokes, no "I'm bored". "who are you" / "what are you": a short identity reply ending in three capability chips. "tell me a joke": a friendly line about what Dochai can do, with capability chips. "good morning" and other greetings stay with the existing `greeting` intent; "help", "what can you do" and "list commands" stay with `help`. Add a registry test that fails if any alias, after normalization, belongs to more than one intent. No claims about feelings or abilities Dochai lacks. |
 
 ### Batch B: Dochai's own settings and history (no permissions)
 These are in-app actions through `UiAction`/ports, with spoken-style replies.
@@ -56,45 +60,53 @@ These are in-app actions through `UiAction`/ports, with spoken-style replies.
 | `delete_history` | "delete my history", "delete all my data" | `ConfirmMode.ALWAYS`, high risk. Say exactly what will be removed. |
 | `copy_last` / `share_last` | "copy that", "share that" | Clipboard and share sheet; no permission. |
 
-### Batch C: lists and notes (on device, no permission)
-Needs a new Room table set, so add a schema version 2, a migration, an exported schema and a migration test.
+> **Batches C–F are Phase 2** in the master prompt (§11.7, §19). They are built only after the owner approves a Phase 2 plan
+> (ADR-0009). The rules below are fixed for that plan.
+
+### Batch C (Phase 2): lists and notes (on device, no permission)
+Needs new Room tables: a schema version 2, a migration, an exported schema and a migration test.
 | Intent | Examples | Notes |
 |---|---|---|
-| `list_add` | "add milk to my shopping list", "add eggs and bread", "put call the bank on my to-do list" | Multiple items split on the locale's connector words. Default list name from the locale file. |
+| `list_add` | "add milk to my shopping list", "add eggs and bread", "put call the bank on my to-do list" | Multiple items split on the locale's connector words. Default list names from the locale file. |
 | `list_show` | "what's on my shopping list", "show my lists" | Card with the items. |
-| `list_remove` / `list_done` | "remove milk", "mark bread done", "clear my shopping list" | "Clear" confirms when the list has items. |
-| `note_add` / `note_find` | "note: the wifi code is on the fridge", "what notes do I have", "find my note about wifi" | Notes are plain text; the diacritic-safe LIKE search already used by History applies. |
-Settings gets a "Delete lists and notes" row, "Delete all app data" covers them, export includes them, and `docs/PRIVACY.md` is updated.
+| `list_remove` / `list_done` | "remove milk", "mark bread done", "clear my shopping list" | One item: Undo snackbar, no confirmation. Bulk ("clear my shopping list"): confirm first, then offer Undo. |
+| `note_add` / `note_find` | "note: the wifi code is on the fridge", "what notes do I have", "find my note about wifi" | Search with Room **FTS4**, `unicode61` tokenizer, `remove_diacritics=0` (verify Room passes the argument). Tests: "â" and "a" give different results; precomposed and decomposed input match; "Â" and "â" match. |
+- **Screens** (master prompt §8): Today, Lists & Tasks and Notes in a new `:feature:tasks` module. The chat cards come in addition to the screens, not instead of them.
+- "what's on today" and the Today screen.
+- Settings gets a "Delete lists and notes" row, "Delete all app data" covers them, export includes them, and **JSON import** (schema validation and a preview) sits next to export. Update `docs/PRIVACY.md`.
+- **Backup:** `allowBackup="false"` stays. The §16 opt-in backup toggle needs a custom BackupAgent; evaluate it in an ADR. If it is not reliable, drop the toggle, ship export plus import, and tell the owner.
 
-### Batch D: hand off to other apps (no permission; always `HANDED_OFF`)
-Android does not let Dochai toggle most system switches, so these open the right place and the reply says so.
-| Intent | Examples | How |
-|---|---|---|
-| `open_system_settings` | "open wifi settings", "bluetooth settings", "display settings", "sound settings", "battery settings", "app settings for Camera" | `Settings.ACTION_*` intents; check the intent resolves first. |
-| `web_search` | "search for pasta recipes", "open example.com" | Browser intent. Reply: "I'll hand that to your browser. I can't check it offline." |
-| `navigate` | "navigate to the airport", "show Paris on the map" | `geo:` intent. |
-| `dial` | "dial 555 0100" | `ACTION_DIAL` (no `CALL_PHONE`). |
-| `compose_sms` / `compose_email` | "text 555 0100 I'm late", "email a@b.com about the report" | `ACTION_SENDTO`; the user taps Send. |
-| `calendar_add` | "add dentist Tuesday 3pm to my calendar" | `ACTION_INSERT` event editor, prefilled using the date and time parser. |
-| `camera_actions` | "take a photo", "record a video" | `ACTION_IMAGE_CAPTURE` / `ACTION_VIDEO_CAPTURE` open the camera app; no permission. |
-| `show_alarms` | "show my alarms" | `ACTION_SHOW_ALARMS`. |
+### Batch D (Phase 2): hand off to other apps (always `HANDED_OFF`)
+Android does not let Dochai toggle most system switches, so these open the right place and the reply says so. Every hand-off intent gets a
+`<queries>` entry in the manifest when it lands, plus a test that each hand-off intent in the registry has a matching entry and resolves
+on the emulator.
+| Intent | Tier | Examples | How |
+|---|---|---|---|
+| `open_system_settings` | 1 | "open wifi settings", "mobile data", "nfc", "bluetooth settings", "display settings", "sound settings", "battery settings", "app settings for Camera" | Settings Panels on API 29+ (internet connectivity, Wi-Fi, NFC, volume); `Settings.ACTION_*` as the fallback and for screens without a panel. Check the intent resolves first. |
+| `navigate` | 1 | "navigate to the airport", "show Paris on the map" | `geo:` intent. Reply: "Opened Maps with directions to …". |
+| `camera_actions` | 1 | "take a photo", "record a video" | `ACTION_IMAGE_CAPTURE` / `ACTION_VIDEO_CAPTURE` open the camera in photo or video mode. |
+| `calendar_add` | 2 | "add dentist Tuesday 3pm to my calendar" | Needs the §11.4 time parser. `ACTION_INSERT` new-event screen. Reply: "I've asked Calendar to …". |
+| `dial` | 3 | "dial 555 0100", "call Mum" | `ACTION_DIAL` (no `CALL_PHONE`). **ConfirmationCard before every hand-off** with the name and number; the user presses Call in the dialer. |
+| `compose_sms` / `compose_email` | 3 | "text 555 0100 I'm late", "email a@b.com about the report" | `ACTION_SENDTO`. **ConfirmationCard before every hand-off** with the recipient and the message text; the user presses Send. |
+There is **no `web_search`**: web search is out of scope (master prompt §2). "search for …" and "look up …" get the needs-internet card.
 
-### Batch E: device controls
-| Intent | Examples | Notes |
-|---|---|---|
-| `flashlight` | "turn on the flashlight", "torch off", "is the flashlight on" | `CameraManager.setTorchMode`, no permission. `VERIFIED` only after the torch callback confirms. Handle no flash, camera in use and API errors with truthful replies. |
-| `volume` | "volume up", "set volume to 50", "mute", "what's the volume" | `AudioManager`, no permission. Read the level back to verify. Do not change ringer mode into silent (needs Do Not Disturb access); hand off to sound settings instead. |
-| `brightness` | "make the screen brighter" | Needs `WRITE_SETTINGS`; do NOT request it. Hand off to display settings and say so. |
+### Batch E (Phase 2): device controls (in `:service:device`)
+| Intent | Tier | Examples | Notes |
+|---|---|---|---|
+| `flashlight` | 1 | "turn on the flashlight", "torch off", "is the flashlight on", "dim the torch" | `CameraManager.setTorchMode`, no permission. `VERIFIED` only after the torch callback confirms. Undo offered. Brightness on API 33+. Handle no flash, camera in use and API errors with truthful replies. |
+| `volume` | 2 | "volume up", "set volume to 50", "mute", "what's the volume" | `AudioManager`, no permission. Confirm whenever a value was inferred. Only from user-started actions while visible (Android 17 audio rules). Read the level back to verify. Respect Do Not Disturb; do not change ringer mode into silent, hand off to sound settings instead. |
+| `brightness` | 1 | "make the screen brighter" | Needs `WRITE_SETTINGS`; do NOT request it. Hand off to display settings and say so. |
 
-### Batch F: permissioned features (needs my explicit go-ahead first)
-Propose each in a short plan and wait for me before writing code.
-- **Timers and alarms** ("set a timer for 10 minutes", "wake me at 6:30"): `AlarmClock.ACTION_SET_TIMER` / `ACTION_SET_ALARM` need the `SET_ALARM` permission (normal). Label as handed off to the clock app.
-- **Reminders** ("remind me to call mum at 5"): needs `POST_NOTIFICATIONS` and possibly exact-alarm permission; also needs WorkManager or AlarmManager, so write an ADR that replaces ADR-0006 for this case. Explanation screen first.
-- **Call or text by name**: needs contacts access. Plan only.
-- **Voice**: out of scope here (later phase).
+### Batch F (Phase 2, permissioned): plan first, then wait for the owner
+- **Timers, alarms and `show_alarms`** ("set a timer for 10 minutes", "wake me at 6:30", "show my alarms"): `AlarmClock` intents; `SET_ALARM` is a normal permission. Check the AlarmClock docs for which actions need it. Tier 2; reply "I've asked Clock to …".
+- **Reminders** ("remind me to call mum at 5"), master prompt §12 exactly: Room plus AlarmManager; notification actions Done / Snooze / Open; `POST_NOTIFICATIONS` on API 33+; `SCHEDULE_EXACT_ALARM` only, never `USE_EXACT_ALARM`, with honest inexact wording when it is not granted; reschedule on app start and on `BOOT_COMPLETED`, `TIME_SET` and `TIMEZONE_CHANGED`; missed reminders shown on the next launch; recurring reminders with edit, snooze and cancel; follow-ups ("move it to 8", "make that every day"). Explanation screen first.
+- **No WorkManager in Phase 2** (ADR-0006, ADR-0009). Retention cleanup runs on app start and resume; reminders reconcile through the receivers above. WorkManager arrives in Phase 3.
+- **Call or text by name:** needs contacts access (Tier 3). Plan only.
+- Every action is tested with its permission granted, denied and permanently denied. `docs/PERMISSIONS.md` keeps the §12 capability table.
+- **Voice:** later phase. **"Remember this?" aliases:** Phase 5.
 
 ### Explicitly not offline (reply with the existing needs-internet card and alternatives)
-Currency rates, weather, news, sports, stock prices, definitions and translations. Do not guess.
+Currency rates, weather, news, sports, stock prices, definitions, translations, and web searches ("search for …", "look up …"). Do not guess.
 
 ## 3. Engineering checklist per batch
 1. Registry and locale entries; `DataIntegrityTest` passes (every example resolves to its own intent, no alias collisions, all template placeholders known).
@@ -106,4 +118,4 @@ Currency rates, weather, news, sports, stock prices, definitions and translation
 7. Docs: update ARCHITECTURE, PERMISSIONS, PRIVACY, the Commands catalog text, CHANGELOG, and the milestone report.
 8. `./gradlew check assembleDebug bundleRelease`, then commit and push to `claude/new-session-l5vzfx`. Stop and summarize: implemented, verified (with the command you ran), not verified, known issues, next.
 
-Start with section 0, then Batch A. Do not start Batch F without my approval.
+Start with section 0, then Batches A and B. Batches C–F wait for an approved Phase 2 plan (ADR-0009).

@@ -9,8 +9,9 @@ deterministic rule engine (no generative AI) and has no internet permission. The
 3. `README.md` — build and run steps
 4. `docs/adr/` — decisions (SDK/toolchain, Hilt, navigation, modules, no generative AI, WorkManager, thresholds)
 
-The master prompt (`Dochai_AI_Master_Prompt_v3.txt`) is the spec for later phases. It is not in the repo; ask the user to attach it
-when planning Phase 2 or later.
+The master prompt is the spec for all phases. The owner keeps it at `docs/Dochai AI Master Prompt v3.txt` (not committed); if it is
+missing, ask for it. It wins over `docs/prompts/expand-commands.md`. **ADR-0009** records the owner's scope decisions and the order of
+work (finish Phase 1, then Batches A and B, then a Phase 2 plan that needs approval); do not reopen them.
 
 ## Setup
 - Branch: `claude/new-session-l5vzfx`. Commit and push to that branch only. Do not open a PR unless the user asks.
